@@ -111,6 +111,21 @@ select{
 }
 .quicklinks b{display:block; font-size:18px; margin-top:2px; color:var(--accent);}
 
+/* 식용작물학1 스토리 정리 진입 배너 */
+.storybanner{
+  display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff;
+  background:linear-gradient(135deg,#2f7d5d,#1f5c44);
+  border-radius:16px; padding:15px 16px; margin:16px 0 2px;
+  box-shadow:0 8px 22px rgba(47,125,93,.30);
+}
+.storybanner .sic{font-size:24px; line-height:1; flex:0 0 auto;}
+.storybanner .stx{flex:1; min-width:0;}
+.storybanner .stx b{display:block; color:#fff; font-size:16px; font-weight:800; letter-spacing:-0.02em;}
+.storybanner .stx small{display:block; color:rgba(255,255,255,.88); font-size:12px; margin-top:3px; line-height:1.45;}
+.storybanner .sgo{flex:0 0 auto; color:#fff; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.18); border-radius:999px; padding:6px 10px; white-space:nowrap;}
+.storybanner:active{transform:translateY(1px);}
+[data-theme="dark"] .storybanner{background:linear-gradient(135deg,#2a6f52,#163f2f);}
+
 /* 오답노트 복사 */
 .copypanel .copybar{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
 .copypanel .copybar button{
@@ -911,6 +926,13 @@ function renderHome(){
       '<span class="small">' + esc(CS().examNote) + ' · 지문·보기·정답이 모두 같은 문제는 한 문항으로 통일해 세었습니다(총 ' + APPEAR_COUNT + '회 출제).</span><br>' +
       '<span class="small">' + esc(CS().lecNote) + '<br>' + esc(CS().notice) + '</span></p>' +
     '</div>' +
+
+    '<a class="storybanner" href="./story.html">' +
+      '<span class="sic">📖</span>' +
+      '<span class="stx"><b>식용작물학1 스토리 정리</b>' +
+      '<small>15강 스토리 + 용어 탭 사전 + 치트시트 + O/X 20문항 · 시험 전날용</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
 
     '<div class="card">' +
       '<h2>과목 선택</h2>' +
