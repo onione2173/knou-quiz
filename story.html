@@ -209,7 +209,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 }
 .backdrop.show{opacity:1; pointer-events:auto;}
 .sheet{
-  position:fixed; left:0; right:0; bottom:0; z-index:60; max-height:80vh;
+  position:fixed; left:0; right:0; bottom:0; z-index:60; max-height:min(80vh, 540px);
   background:var(--card); border-radius:20px 20px 0 0;
   box-shadow:0 -12px 40px rgba(0,0,0,.28);
   transform:translateY(105%); transition:transform .24s cubic-bezier(.2,.8,.3,1);
@@ -950,13 +950,14 @@ var GL = {"식용작물": {"d": "식량과 식품 원료를 얻기 위해 재배
   var BODY = [];
   function buildIndex(){
     BODY = [];
-    var nodes = doc.querySelectorAll(':scope > h2, :scope > h3, :scope > p, :scope > ul > li, :scope > ol > li, :scope > .tblwrap > table tr, :scope > .oxwrap > .ox, :scope > blockquote');
+    var nodes = doc.querySelectorAll(':scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > ul > li, :scope > ol > li, :scope > .tblwrap > table tr, :scope > .oxwrap > .ox, :scope > blockquote, :scope > details > .ansgrid > .anscell');
     var loc = '';
     for (var i = 0; i < nodes.length; i++){
       var el = nodes[i];
-      if (el.tagName === 'H2') loc = clean(el.textContent);
+      if (el.tagName === 'H1' || el.tagName === 'H2') loc = clean(el.textContent);
       var t = clean(el.textContent);
-      if (t.length >= 2) BODY.push({ el: el, t: t, loc: loc, low: t.toLowerCase() });
+      if (el.tagName === 'H1' || t.length < 2) continue;
+      BODY.push({ el: el, t: t, loc: loc, low: t.toLowerCase() });
     }
   }
   function snip(t, idx, q){
