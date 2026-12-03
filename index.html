@@ -125,6 +125,12 @@ select{
 .storybanner .sgo{flex:0 0 auto; color:#fff; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.18); border-radius:999px; padding:6px 10px; white-space:nowrap;}
 .storybanner:active{transform:translateY(1px);}
 [data-theme="dark"] .storybanner{background:linear-gradient(135deg,#2a6f52,#163f2f);}
+/* 원예작물학1 스토리 정리 배너(토마토색) */
+.storybanner.horti{
+  background:linear-gradient(135deg,#c0432f,#8e2b1d);
+  box-shadow:0 8px 22px rgba(192,67,47,.30);
+}
+[data-theme="dark"] .storybanner.horti{background:linear-gradient(135deg,#9c3524,#5f1c12);}
 
 /* 오답노트 복사 */
 .copypanel .copybar{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
@@ -926,6 +932,13 @@ function renderHome(){
       '<span class="small">' + esc(CS().examNote) + ' · 지문·보기·정답이 모두 같은 문제는 한 문항으로 통일해 세었습니다(총 ' + APPEAR_COUNT + '회 출제).</span><br>' +
       '<span class="small">' + esc(CS().lecNote) + '<br>' + esc(CS().notice) + '</span></p>' +
     '</div>' +
+
+    '<a class="storybanner horti" href="./horti-story.html">' +
+      '<span class="sic">🍅</span>' +
+      '<span class="stx"><b>원예작물학1 스토리 정리</b>' +
+      '<small>15강 스토리 + 채소 과(科) 분류 표 + 용어 탭 사전 + 치트시트 + O/X 25문항 · 12/6 시험용</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
 
     '<a class="storybanner" href="./story.html">' +
       '<span class="sic">📖</span>' +
