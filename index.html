@@ -967,7 +967,7 @@ function renderHome(){
       '<div class="seg">' +
         SUBJECTS.map(function(s){
           var st = subjectMerged(s.key).stats;
-          return '<button data-subj="' + s.key + '" aria-pressed="' + (s.key===curKey) + '">' + s.emoji + ' ' + esc(s.name) + '<small>기출 ' + st.exam + ' + 강의록 ' + st.lec + ' = ' + st.total + '문항</small></button>';
+          return '<button data-subj="' + s.key + '" aria-pressed="' + (s.key===curKey) + '">' + s.emoji + ' ' + esc(s.name) + '<small>' + (st.exam ? '기출 ' + st.exam + ' + 강의록 ' + st.lec + ' = ' + st.total + '문항' : '강의록 ' + st.lec + '문항') + '</small></button>';
         }).join('') +
       '</div>' +
     '</div>' +
