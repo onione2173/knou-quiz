@@ -224,7 +224,7 @@ footer.foot .small{font-size:12px; margin-top:8px;}
     <h1>2025 기말복기 쪽지시험</h1>
     <p class="sub">2025년 2학기 기말 응시자 4명의 복기와 교재 근거로 다시 만든 <b>49문항</b>. 4지선다 + O/X, 보기를 누르면 바로 채점하고 해설이 붙습니다.</p>
     <div class="hint">
-      <b>먼저 알아 두세요</b> — 응시자가 시험장에서 나와 기억으로 적은 복기라 <b>문항 표현과 정답이 교재와 다를 수 있어요</b>. 지문이 불명확했던 문항(참줄기·쌀과 인슐린· 교배 적응성 등)은 단정하지 않고 방향만 물었고, 해설 아래에 <b>※ 표시</b>로 그 사실을 적어 두었습니다. 실제 시험은 25문항·25분이니, 여기서는 정답보다 <b>왜 그런지</b>를 붙잡는 데 쓰세요.
+      <b>먼저 알아 두세요</b> — 응시자가 시험장에서 나와 기억으로 적은 복기라 <b>문항 표현과 정답이 교재와 다를 수 있어요</b>. 지문이 불명확했던 문항(참줄기·쌀과 인슐린·교배 적응성 등)은 단정하지 않고 방향만 물었고, 해설 아래에 <b>※ 표시</b>로 그 사실을 적어 두었습니다. 실제 시험은 25문항·25분이니, 여기서는 정답보다 <b>왜 그런지</b>를 붙잡는 데 쓰세요.
     </div>
   </section>
 
@@ -723,7 +723,7 @@ function renderEnd(){
 }
 
 /* ══════════ 이벤트 ══════════ */
-stage.addEventListener('click', function(e){
+document.addEventListener('click', function(e){
   var t = e.target.closest('button');
   if (!t) return;
 
@@ -742,15 +742,8 @@ stage.addEventListener('click', function(e){
   }
   if (t.hasAttribute('data-nav')) {
     var d = Number(t.getAttribute('data-nav'));
-    if (d > 0) {
-      var q3 = QMAP[S.queue[S.idx]];
-      if ((S.ans[q3.id] === undefined || S.ans[q3.id] === null) && S.idx < S.queue.length - 1) {
-        /* 안 풀고 넘어가도 되지만, 알려 주기 */
-      }
-      S.idx = Math.min(S.queue.length, S.idx + 1);
-    } else {
-      S.idx = Math.max(0, S.idx - 1);
-    }
+    if (d > 0) S.idx = Math.min(S.queue.length, S.idx + 1);
+    else S.idx = Math.max(0, S.idx - 1);
     save(); render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
