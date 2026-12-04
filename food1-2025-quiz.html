@@ -674,7 +674,7 @@ function renderQ(){
       if (i === q.a) mk = '✓';
       else if (i === v) mk = '✕';
     }
-    h += '<button class="' + cls + '" data-opt="' + i + '"><span class="mk">' + mk + '</span><span class="lb">' + esc(q.opts[i]) + '</span></button>';
+    h += '<button class="' + cls + '" data-opt="' + i + '">' + ((isOX && !answered) ? '' : '<span class="mk">' + mk + '</span>') + '<span class="lb">' + esc(q.opts[i]) + '</span></button>';
   }
   h += '</div>';
 
