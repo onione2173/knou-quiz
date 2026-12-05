@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f7d5d">
-<title>원예작물학1 채소의 과(科) 분류 & 먹는 부위 퀴즈</title>
+<title>원예작물학1 채소의 과(科) 분류 · 먹는 부위 · 학명 퀴즈</title>
 <style>
 :root{
   --bg:#f3f6f4; --card:#ffffff; --text:#1b2420; --muted:#616e68; --line:#e0e7e2;
@@ -119,6 +119,8 @@ b,strong{font-weight:700;}
 }
 .chip.star{background:var(--warm); color:#8a5a12;}
 [data-theme="dark"] .chip.star{background:#2c2418; color:#e6c07a;}
+.chip.sci{background:#e9e6fa; color:#4b3f8f;}
+[data-theme="dark"] .chip.sci{background:#231f38; color:#b9aef0;}
 .chip.tag{background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:600;}
 .chip.typ{background:transparent; border:1px dashed var(--line); color:var(--muted); font-weight:600;}
 .qtxt{font-size:17px; line-height:1.55; font-weight:700; word-break:keep-all; margin:2px 0 14px;}
@@ -223,7 +225,7 @@ footer.foot .small{font-size:12px; margin-top:8px;}
   <div class="wrap">
     <div class="inner">
       <a class="ib" href="horti-story.html" aria-label="원예작물학 스토리로 돌아가기">←</a>
-      <div class="ttl"><b>원예작물학1</b> 과·먹는 부위 퀴즈</div>
+      <div class="ttl"><b>원예작물학1</b> 과·먹는 부위·학명 퀴즈</div>
       <a class="ib2" href="index.html">홈으로</a>
       <button class="ib" id="btn-theme" aria-label="테마 바꾸기">🌙</button>
     </div>
@@ -234,21 +236,22 @@ footer.foot .small{font-size:12px; margin-top:8px;}
 <div class="wrap">
 
   <section class="hero">
-    <div class="kick">🍅 원예작물학1 · 0-2 표 전용</div>
-    <h1>채소의 과(科) 분류 &amp;<br>먹는 부위 퀴즈</h1>
-    <p class="sub">「채소의 식물학적 과(科) 분류」 표와 「먹는 부위 = 저장기관」 표를 <b>42문항</b>으로 옮겼어요. 4지선다, 보기를 누르면 바로 채점하고 한 줄 암기 팁이 붙습니다.</p>
+    <div class="kick">🍅 원예작물학1 · 0-2 표 + 학명</div>
+    <h1>채소의 과(科) 분류 · 먹는 부위<br>&amp; 학명 암기 퀴즈</h1>
+    <p class="sub">「채소의 식물학적 과(科) 분류」 표와 「먹는 부위 = 저장기관」 표 <b>42문항</b>에, 배추과·백합과·가지과 <b>학명 27문항</b>을 더해 모두 <b>69문항</b>. 4지선다, 보기를 누르면 바로 채점하고 한 줄 암기 팁이 붙습니다.</p>
     <div class="xlinks">
       <a href="horti-story.html">← 원예작물학 스토리</a>
       <a href="index.html">🏠 홈으로</a>
     </div>
     <div class="hint">
-      <b>푸는 법</b> — 과(科) 이름만 외우면 「같은 과가 아닌 것」에서 무너져요. <b>과 → 대표 채소 → 공통 특징 → 먹는 부위</b> 순서로 머릿속에 붙여 두면, 처음 보는 선지도 원리로 걸러집니다. ★ 표시는 시험에 반복해서 나온 축이에요.
+      <b>푸는 법</b> — 과(科) 이름만 외우면 「같은 과가 아닌 것」에서 무너져요. <b>과 → 대표 채소 → 공통 특징 → 먹는 부위</b> 순서로 머릿속에 붙여 두면, 처음 보는 선지도 원리로 걸러집니다. ★ 표시는 시험에 반복해서 나온 축이에요.<br>학명은 <b>소리 나는 콜</b>로 묶으면 훨씬 오래 남아요 — 캡(양배추)·세 팔(케일)·보트리(콜리플라워)·이탈리아(브로콜리)·공(콜라비)·잼(방울다다기). <b>🧬 학명만</b> 버튼으로 27문항만 모아 돌릴 수 있어요.
     </div>
   </section>
 
   <div class="modes" id="modes">
     <button data-mode="all" aria-pressed="true">전체 <span class="n" id="n-all">42</span></button>
     <button data-mode="star" aria-pressed="false">★ 시험단골 <span class="n" id="n-star">12</span></button>
+    <button data-mode="sci" aria-pressed="false">🧬 학명만 <span class="n" id="n-sci">27</span></button>
     <button data-mode="wrong" aria-pressed="false">틀린 문제 <span class="n" id="n-wrong">0</span></button>
     <button id="btn-shuffle" aria-pressed="false">🔀 순서 섞기</button>
     <button id="btn-reset">↺ 초기화</button>
@@ -267,7 +270,7 @@ footer.foot .small{font-size:12px; margin-top:8px;}
 
   <footer class="foot">
     <a href="horti-story.html">← 원예작물학 스토리로 돌아가기</a> · <a href="index.html">홈으로</a>
-    <div class="small">근거: 원예작물학1 스토리 정리 「0-2. ★채소의 식물학적 과(科) 분류」 표 &amp; 「먹는 부위 = 저장기관」 표. 개인 학습용.</div>
+    <div class="small">근거: 원예작물학1 스토리 정리 「0-2. ★채소의 식물학적 과(科) 분류」 표 &amp; 「먹는 부위 = 저장기관」 표. 학명 문항은 Brassica oleracea 변종 6종·배추과 3형제·백합과 파속 5종·가지과 4종의 학명과 라틴어 어원 기준. 개인 학습용.</div>
   </footer>
 
 </div>
@@ -538,7 +541,166 @@ var QS = [
  q:"<b>생강</b>처럼 땅속줄기가 옆으로 뻗으며 굵어진 저장기관은?",
  opts:["근경","구경","괴경","괴근"], a:0,
  why:"옆으로 뻗는 땅속줄기가 굵어지면 <b>근경</b>, 줄기 끝이 공처럼 굵어지면 괴경, 줄기가 알처럼 둥글게 굵어지면 구경, 뿌리가 굵어지면 괴근이에요. 생강은 근경의 대표.",
- note:"표 먹는 부위 열의 이름 구분."}
+ note:"표 먹는 부위 열의 이름 구분."},
+
+/* ══════════ 🧬 배추과 · Brassica oleracea 변종 6종 ══════════ */
+{id:43, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"배추과 <b>Brassica oleracea var. capitata</b>에 해당하는 채소는?",
+ opts:["케일","콜리플라워","양배추","브로콜리"], a:2,
+ why:"<b>capitata = 캡(모자)</b> — 캡 쓴 동그란 양배추! 잎을 겹겹이 말아 머리처럼 둥글게 만든 모습 그대로예요.",
+ note:"어원은 라틴어 caput(머리). oleracea는 '채소밭의' — 이 한 종에서 양배추·케일·콜리플라워·브로콜리·콜라비·방울다다기 6가지가 나왔어요."},
+
+{id:44, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"<b>'머리가 없다'</b>는 변종명을 가진, 결구하지 않고 잎이 활짝 펴진 배추과 채소는?",
+ opts:["양배추","케일","방울다다기양배추","콜리플라워"], a:1,
+ why:"<b>acephala = 아~ 세팔(세 팔)</b> 벌리고 활짝 펴진 케일! 양배추처럼 머리를 만들지 않고 잎을 사방으로 뻗어요.",
+ note:"어원은 a-(없다) + cephale(머리). capitata(캡=머리)와 정확히 반대 구조라 둘을 붙여 외우면 안 헷갈려요."},
+
+{id:45, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"하얀 꽃덩이가 <b>포도송이처럼</b> 뭉치는 <b>Brassica oleracea var. botrytis</b>는?",
+ opts:["브로콜리","콜라비","방울다다기양배추","콜리플라워"], a:3,
+ why:"<b>botrytis = 보글보글(보트리)</b> — 하얀 꽃이 보글보글 뭉친 콜리플라워! 꽃봉오리가 오돌토돌 모여 포도송이를 닮았어요.",
+ note:"어원은 그리스어 botrys(포도송이). 브로콜리도 꽃봉오리지만 초록이라 italica 쪽."},
+
+{id:46, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"변종명이 <b>'이탈리아 원산'</b>을 뜻하는 배추과 채소는?",
+ opts:["브로콜리","케일","양배추","순무"], a:0,
+ why:"<b>italica = 이탈리아</b> — 이탈리아 브로콜리 파스타! 브로콜리라는 이름도 이탈리아어 broccolo에서 왔어요.",
+ note:"italica(이탈리아의). 콜리플라워(botrytis)와 같은 꽃봉오리 채소인데 브로콜리만 초록색."},
+
+{id:47, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"줄기가 <b>공처럼</b> 둥글게 비대해지는, 변종명이 그것을 가리키는 채소는?",
+ opts:["순무","콜라비","토란","방울다다기양배추"], a:1,
+ why:"<b>gongylodes = 공</b> — 공처럼 동그란 콜라비! 땅 위로 드러난 줄기가 공 모양으로 불룩해져요.",
+ note:"어원은 그리스어 gongylos(둥근 공). 순무양배추라고도 하며, 독일어 Kohl(양배추)+Rabi(순무)가 이름의 뿌리."},
+
+{id:48, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"줄기 겨드랑이마다 <b>작은 방울</b>이 다닥다닥 달리는 채소는?",
+ opts:["콜리플라워","방울다다기양배추","케일","콜라비"], a:1,
+ why:"<b>gemmifera = 잼</b> — 잼처럼 작은 방울이 다닥다닥! 겨드랑이마다 앙증맞은 방울양배추가 주렁주렁 달려요.",
+ note:"어원은 gemma(눈·보석) + fera(달린). 영어로는 브뤼셀 스프라우트."},
+
+{id:49, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"다음 중 <b>Brassica oleracea 한 종의 변종이 아닌</b> 것은?",
+ opts:["양배추","브로콜리","콜라비","배추"], a:3,
+ why:"<b>배추는 Brassica campestris</b>(ssp. pekinensis) — 종이 달라요. oleracea 한 종에서 갈라진 6가지 = 양배추(캡)·케일(세 팔)·콜리플라워(보트리)·브로콜리(이탈리아)·콜라비(공)·방울다다기(잼).",
+ note:"「한 종에서 여섯 채소」는 oleracea, 「배추·순무」는 campestris — 종(species) 자체를 나눠 외우세요."},
+
+{id:50, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"변종명과 채소의 짝이 <b>옳지 않은</b> 것은?",
+ opts:["var. capitata — 양배추 (캡)","var. botrytis — 콜리플라워 (보트리)","var. gemmifera — 방울다다기양배추 (잼)","var. acephala — 콜라비 (공)"], a:3,
+ why:"<b>acephala는 케일</b> — 아~ 세 팔 벌린 케일이에요. 콜라비는 <b>gongylodes(공)</b>. 캡·세 팔·보트리·이탈리아·공·잼 여섯 콜을 채소에 붙여 두면 짝 문제는 자동으로 풀려요."},
+
+/* ══════════ 🧬 배추과 3형제 (배추·순무·무) ══════════ */
+{id:51, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"<b>배추</b>의 학명으로 옳은 것은?",
+ opts:["Brassica oleracea var. capitata","Brassica campestris ssp. pekinensis","Raphanus sativus","Brassica campestris ssp. rapifera"], a:1,
+ why:"<b>pekinensis = 북경(페킹)</b> — 북경 배추! 배추는 Brassica campestris의 아종 pekinensis예요.",
+ note:"campestris는 '들에서 자라는'. 같은 종의 다른 아종이 순무(rapifera)."},
+
+{id:52, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"<b>순무</b> Brassica campestris ssp. <b>rapifera</b> — rapifera의 뜻으로 가장 알맞은 것은?",
+ opts:["북경에서 왔다","순무 뿌리를 달고 있다","머리처럼 결구한다","속이 빈 대롱이다"], a:1,
+ why:"<b>rapifera = 순무 라피</b> — 순무 뿌리를 달고 있는 아종! rapi(순무 뿌리) + fera(달린). 배추와 같은 종이라 서로 교잡도 돼요.",
+ note:"배추 pekinensis(북경) ↔ 순무 rapifera(라피) — 같은 Brassica campestris의 두 아종."},
+
+{id:53, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"배추·순무와 달리 <b>속(屬)</b> 자체가 다른 배추과 채소는?",
+ opts:["무","순무","양배추","케일"], a:0,
+ why:"<b>무 = Raphanus</b> — 혼자 성씨가 라파누스! 배추·순무가 Brassica 집안이라면 무는 속부터 다른 Raphanus sativus예요.",
+ note:"속이 다르면 교잡이 훨씬 어려워요. 「배추과 안에서 무만 성이 다르다」로 기억."},
+
+{id:54, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"<b>Brassica campestris</b> 한 종의 두 아종으로 짝지은 것은?",
+ opts:["배추 — 순무","양배추 — 케일","브로콜리 — 콜리플라워","무 — 쪽파"], a:0,
+ why:"<b>campestris 하나에서 배추(페킹)와 순무(라피)</b> — 아종만 다른 형제예요. 양배추·케일·브로콜리·콜리플라워는 모두 oleracea의 변종, 무는 Raphanus."},
+
+{id:55, star:false, sci:true, tag:"학명·배추과", type:"mc",
+ q:"<b>무</b>의 학명으로 옳은 것은?",
+ opts:["Raphanus sativus","Brassica campestris","Allium cepa","Solanum tuberosum"], a:0,
+ why:"<b>Raphanus sativus</b> — 성씨가 라파누스인 무. sativus는 '사람이 기르는(재배되는)'이라는 뜻으로 마늘 sativum과 같은 어원이에요."},
+
+/* ══════════ 🧬 백합과 파속(Allium) 5종 ══════════ */
+{id:56, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"<b>파</b> Allium <b>fistulosum</b> — 파 대가 속이 비어 있는 모양에서 온 이 이름, 연상법으로 맞는 것은?",
+ opts:["공처럼 둥글다","피리(피스툴)처럼 속이 비어 분다","튜브처럼 묶여 있다","아삭하다"], a:1,
+ why:"<b>fistulosum = 피리(피스툴)</b> — 파 대가 피리처럼 속이 비어 불 수 있어요! 파를 잘라 입에 대고 불어 본 그 통이 이름이 됐어요.",
+ note:"어원은 라틴어 fistula(대롱·관). 부추(tuberosum)와 헷갈리지 말 것 — 부추 잎은 납작해요."},
+
+{id:57, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"<b>부추</b> Allium <b>tuberosum</b> — 연상법으로 알맞은 것은?",
+ opts:["속이 빈 대롱","한 단 묶인 덩이(튜브)","이탈리아 원산","매운맛"], a:1,
+ why:"<b>tuberosum = 튜브(튜베로)</b> — 튜브처럼 한 단 묶여 파는 부추! 여러 포기가 땅속에서 뭉쳐 한 덩이로 올라와요.",
+ note:"어원은 tuber(덩이). 감자 Solanum tuberosum과 같은 어원이지만 부추는 '한 포기 덩이', 감자는 '괴경'."},
+
+{id:58, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"<b>양파</b>의 학명은?",
+ opts:["Allium fistulosum","Allium sativum","Allium cepa","Allium ascalonicum"], a:2,
+ why:"<b>cepa = 세파</b> — 양파를 까다 눈이 매워서 세파(아파)! 라틴어 cepa가 그대로 '양파'라는 뜻이에요.",
+ note:"Y자 모양 잎이 겹겹이 말린 인경(비늘줄기). 파(fistulosum)·마늘(sativum)과 구분."},
+
+{id:59, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"쪽파 Allium <b>ascalonicum</b> — 이 이름의 유래로 옳은 것은?",
+ opts:["중동의 지명 아스칼론","로마 황제의 이름","그리스 신의 이름","재배 방식의 이름"], a:0,
+ why:"<b>ascalonicum = 아삭(아스카)한 쪽파</b> — 아삭아삭 씹히는 쪽파! 이름의 뿌리는 중동 지명 아스칼론(Ascalon)에서 온 작은 파예요. '아삭'으로 콜을 잡고 '아스카'로 철자를 잡으면 둘 다 남아요.",
+ note:"영어 shallot도 이 지명에서 나왔어요."},
+
+{id:60, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"<b>마늘</b> Allium <b>sativum</b> — 연상법으로 알맞은 것은?",
+ opts:["야생에서 자라는","재배되는(사 먹는)","향기가 강한","한해살이"], a:1,
+ why:"<b>sativum = 사(sa) 먹는</b> — 한국인이 제일 많이 사 먹는 마늘! 라틴어로 sativum은 '사람이 기르는(재배되는)'이라는 뜻이에요.",
+ note:"무 Raphanus sativus도 같은 '재배되는'. 마늘 쪽쪽이는 겨드랑이눈(측아)이라 한 쪽만 심어도 새 포기가 나요."},
+
+{id:61, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"다음 중 속(屬)이 <b>Allium(파속)이 아닌</b> 것은?",
+ opts:["쪽파","부추","마늘","무"], a:3,
+ why:"무는 <b>Raphanus</b> — 성씨가 라파누스라 파속이 아니에요. 백합과 파속 5종 = 파(피스툴)·부추(튜베로)·양파(세파)·쪽파(아스카)·마늘(사).",
+ note:"「백합과 = 파 냄새 나는 것들」로 묶으면 무가 걸러져요."},
+
+{id:62, star:false, sci:true, tag:"학명·백합과", type:"mc",
+ q:"백합과 채소의 학명 짝이 <b>옳지 않은</b> 것은?",
+ opts:["파 — Allium fistulosum (피스툴)","양파 — Allium cepa (세파)","부추 — Allium ascalonicum (아스카)","마늘 — Allium sativum (사)"], a:2,
+ why:"<b>부추는 tuberosum(튜베로)</b> — ascalonicum(아스카)은 쪽파! 파=피스툴 / 부추=튜베로 / 양파=세파 / 쪽파=아스카 / 마늘=사, 다섯 콜로 붙여 두면 짝 문제가 바로 걸러져요."},
+
+/* ══════════ 🧬 가지과 4종 ══════════ */
+{id:63, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"<b>감자</b> Solanum <b>tuberosum</b> — 연상 속 '투박(투베로)'이 가리키는 부위는?",
+ opts:["괴경(덩이줄기)","괴근(뿌리)","인경(비늘줄기)","잎자루"], a:0,
+ why:"<b>tuberosum = 투박(투베로)</b> — 흙 묻은 투박한 감자! 그 투박한 덩이가 괴경, 곧 줄기가 굵어진 것이라 눈이 있어요.",
+ note:"고구마는 괴근(뿌리, 눈 없음) — 「눈 있으면 줄기」."},
+
+{id:64, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"<b>가지</b>의 학명은?",
+ opts:["Solanum melongena","Capsicum annuum","Lycopersicon esculentum","Solanum tuberosum"], a:0,
+ why:"<b>melongena = 멜롱</b> — 멜롱멜롱 길게 늘어진 가지! 감자와 같은 Solanum(가지속) 식구예요.",
+ note:"melongena는 이탈리아어 melanzana를 거친 이름. 감자 S. tuberosum과 속이 같아요."},
+
+{id:65, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"<b>고추</b> Capsicum <b>annuum</b> — annuum의 뜻은?",
+ opts:["매운맛","한해살이","열매","재배되는"], a:1,
+ why:"<b>Capsicum = 캡사이신</b> — 고추의 매운 성분 이름이 곧 속 이름이에요. annuum은 '한해살이'로, 온대에서는 한 해만 기르고 원산지에서는 여러해살이예요.",
+ note:"감자·가지(Solanum)와 달리 고추는 Capsicum 속."},
+
+{id:66, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"<b>토마토</b>의 학명으로 옳은 것은?",
+ opts:["Solanum melongena","Capsicum annuum","Lycopersicon esculentum","Allium cepa"], a:2,
+ why:"<b>Lycopersicon = 라이코</b> — 빨갛게 익은 토마토의 리코핀(라이코)! 토마토는 가지과에서 속이 다른 Lycopersicon esculentum이고, esculentum은 '먹을 수 있는'이라는 뜻이에요.",
+ note:"가지과 4종 속 정리: 감자·가지 = Solanum, 고추 = Capsicum, 토마토 = Lycopersicon."},
+
+{id:67, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"가지과 4종 중 <b>감자와 가지</b>가 함께 속한 속(屬)은?",
+ opts:["Solanum","Capsicum","Lycopersicon","Raphanus"], a:0,
+ why:"<b>감자와 가지는 Solanum</b> — 투박한 감자(투베로)와 멜롱한 가지가 한 속. 고추는 Capsicum(캡사이신), 토마토는 Lycopersicon(라이코)."},
+
+{id:68, star:false, sci:true, tag:"학명·가지과", type:"mc",
+ q:"가지과 채소의 학명 짝이 <b>옳지 않은</b> 것은?",
+ opts:["고추 — Capsicum annuum","감자 — Solanum tuberosum","토마토 — Lycopersicon esculentum","가지 — Solanum tuberosum"], a:3,
+ why:"가지는 <b>Solanum melongena(멜롱)</b> — tuberosum(투베로)은 감자! 가지과 4종은 캡사이신·투베로·라이코·멜롱 네 콜로 정리돼요."},
+
+{id:69, star:false, sci:true, tag:"학명·공통", type:"mc",
+ q:"학명의 종소명 <b>sativus / sativum</b>이 공통으로 뜻하는 것은?",
+ opts:["야생에서 저절로 자란다","사람이 기르는(재배되는)","독성이 있다","물속에서 자란다"], a:1,
+ why:"<b>sativus / sativum = 사(sa) 먹으려고 기르는</b> — 무(R. sativus)와 마늘(A. sativum)이 같은 콜이에요. 토마토의 esculentum(먹을 수 있는), 배추·순무의 campestris(들에서 자라는)와 함께 묶어 두세요."}
 ];
 
 /* ══════════ 상태 ══════════ */
@@ -573,12 +735,13 @@ function shuffleArr(arr, seed){
 function isWrong(q){ var v = S.ans[q.id]; return v !== undefined && v !== null && v !== q.a; }
 function wrongCount(){ var n = 0; for (var i = 0; i < QS.length; i++) if (isWrong(QS[i])) n++; return n; }
 function starIds(){ return QS.filter(function(q){ return q.star; }).map(function(q){ return q.id; }); }
+function sciIds(){ return QS.filter(function(q){ return q.sci; }).map(function(q){ return q.id; }); }
 function allIds(){ return QS.map(function(q){ return q.id; }); }
 function wrongIds(){ return QS.filter(isWrong).map(function(q){ return q.id; }); }
 
 function buildQueue(mode, keepIdx){
   S.mode = mode || S.mode;
-  var ids = S.mode === 'star' ? starIds() : (S.mode === 'wrong' ? wrongIds() : allIds());
+  var ids = S.mode === 'star' ? starIds() : (S.mode === 'sci' ? sciIds() : (S.mode === 'wrong' ? wrongIds() : allIds()));
   if (S.shuffle) ids = shuffleArr(ids, S.seed || 1);
   S.queue = ids;
   S.idx = keepIdx || 0;
@@ -613,6 +776,7 @@ function renderStat(){
   pbar.style.width = pct + '%';
   document.getElementById('n-all').textContent = QS.length;
   document.getElementById('n-star').textContent = starIds().length;
+  document.getElementById('n-sci').textContent = sciIds().length;
   document.getElementById('n-wrong').textContent = wrongCount();
   var btns = document.querySelectorAll('#modes button[data-mode]');
   for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === S.mode ? 'true' : 'false');
@@ -643,7 +807,7 @@ function render(){
 function renderEmpty(){
   var msg = S.mode === 'wrong'
     ? '<div class="emptymsg"><div class="big">🎉</div><p>틀린 문제가 없어요.<br>전체 문제로 넘어가 볼까요?</p><button class="primary" data-mode="all" style="border-radius:12px;padding:12px 18px;font-weight:700;border:1.5px solid var(--accent);background:var(--accent);color:var(--bg)">전체 문제 풀기</button></div>'
-    : '<div class="emptymsg"><div class="big">🍅</div><p>문항을 불러오지 못했어요.</p></div>';
+    : '<div class="emptymsg"><div class="big">🍅</div><p>문항을 불러오지 못했어요.</p><button class="primary" data-mode="all" style="border-radius:12px;padding:12px 18px;font-weight:700;border:1.5px solid var(--accent);background:var(--accent);color:var(--bg)">전체 문제 풀기</button></div>';
   stage.innerHTML = msg;
   pbar.style.width = '0%';
 }
@@ -658,6 +822,7 @@ function renderQ(){
   h += '<div class="qmeta">';
   h += '<span class="qnum">Q' + (S.idx + 1) + '<s> / ' + S.queue.length + '</s></span>';
   if (q.star) h += '<span class="chip star">★ 시험단골</span>';
+  if (q.sci) h += '<span class="chip sci">🧬 학명</span>';
   h += '<span class="chip tag">' + esc(q.tag) + '</span>';
   h += '<span class="chip typ">' + (isOX ? 'O/X' : '4지선다') + '</span>';
   h += '</div>';
@@ -713,6 +878,7 @@ function renderEnd(){
   h += '<p class="endmsg">' + msg + '</p>';
   h += '<div class="endbtns">';
   if (wn) h += '<button class="primary" data-mode="wrong">틀린 문제만 다시 풀기 (' + wn + ')</button>';
+  h += '<button data-mode="sci">🧬 학명만 다시 풀기 (' + sciIds().length + ')</button>';
   h += '<button data-mode="star">★ 시험단골만 풀기</button>';
   h += '<button data-mode="all">전체 처음부터</button>';
   h += '<a href="horti-story.html" style="display:block;border-radius:12px;padding:13px;font-size:14.5px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--text);text-decoration:none">← 원예작물학 스토리로</a>';
@@ -797,7 +963,7 @@ document.getElementById('btn-theme').onclick = function(){
 };
 
 /* ── 시작 ── */
-if (!S.queue.length) buildQueue(S.mode || 'all', 0);
+if (!S.queue.length || S.v !== QS.length) { S.v = QS.length; buildQueue(S.mode || 'all', 0); }
 if (S.idx > S.queue.length) S.idx = S.queue.length;
 render();
 </script>
