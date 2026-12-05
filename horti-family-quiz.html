@@ -604,7 +604,7 @@ function counts(){
 
 function renderStat(){
   var c = counts();
-  document.getElementById('st-n').textContent = Math.min(S.idx + 1, Math.max(1, c.len));
+  document.getElementById('st-n').textContent = c.len ? Math.min(S.idx + 1, c.len) : 0;
   document.getElementById('st-t').textContent = c.len;
   document.getElementById('st-ok').textContent = c.ok;
   document.getElementById('st-no').textContent = c.no;
