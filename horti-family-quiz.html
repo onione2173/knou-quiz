@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f7d5d">
+<title>원예작물학1 채소의 과(科) 분류 & 먹는 부위 퀴즈</title>
+<style>
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --text:#1b2420; --muted:#616e68; --line:#e0e7e2;
+  --accent:#2f7d5d; --accent-2:#24634a; --accent-weak:#e4f1ea;
+  --warm:#f6efe3; --warm-line:#e6d7bf;
+  --ok:#1f7a4d; --ok-weak:#e3f4ea; --ok-line:#9ed3b6;
+  --no:#bf3b22; --no-weak:#fbeae5; --no-line:#e8b3a5;
+  --shadow:0 1px 2px rgba(16,32,24,.05), 0 8px 24px rgba(16,32,24,.06);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0f1310; --card:#181d19; --text:#e8ede9; --muted:#9aa79f; --line:#28322b;
+  --accent:#6bcf9c; --accent-2:#8ee0b6; --accent-weak:#1b2a22;
+  --warm:#241f16; --warm-line:#3a3122;
+  --ok:#5fd39a; --ok-weak:#16281f; --ok-line:#2c5c45;
+  --no:#f08b72; --no-weak:#2a1915; --no-line:#5e332a;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--text);}
+body{
+  font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size:16px; line-height:1.62; letter-spacing:-0.01em;
+  -webkit-text-size-adjust:100%; padding-bottom:36px;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px;}
+button{font-family:inherit; font-size:inherit; color:inherit; touch-action:manipulation;}
+h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
+a{color:var(--accent-2);}
+b,strong{font-weight:700;}
+
+/* ── 상단바 ── */
+.topbar{
+  position:sticky; top:0; z-index:50; background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:saturate(140%) blur(10px); -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .inner{display:flex; align-items:center; gap:8px; height:52px;}
+.ib{
+  border:1px solid var(--line); background:var(--card); border-radius:11px;
+  width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  font-size:16px; cursor:pointer; flex:0 0 auto; text-decoration:none;
+}
+.ib:active{transform:scale(.95);}
+.ib2{
+  border:1px solid var(--line); background:var(--card); border-radius:999px;
+  padding:8px 12px; font-size:12.5px; font-weight:700; color:var(--text);
+  text-decoration:none; flex:0 0 auto;
+}
+.ib2:active{background:var(--accent-weak);}
+.ttl{flex:1; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted);}
+.ttl b{color:var(--text); font-weight:700;}
+.prog{height:3px; background:transparent;}
+.prog > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .18s ease;}
+
+/* ── 히어로 ── */
+.hero{padding:20px 0 4px;}
+.hero .kick{font-size:12.5px; color:var(--accent-2); font-weight:700; letter-spacing:.01em;}
+.hero h1{font-size:24px; line-height:1.3; margin-top:7px;}
+.hero .sub{margin:9px 0 0; font-size:13.5px; color:var(--muted); line-height:1.62; word-break:keep-all;}
+.xlinks{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px;}
+.xlinks a{
+  display:inline-flex; align-items:center; gap:5px; padding:7px 12px;
+  border:1.5px solid var(--line); border-radius:999px; background:var(--card);
+  color:var(--text); font-size:12.5px; font-weight:700; text-decoration:none;
+}
+.xlinks a:active{background:var(--accent-weak);}
+.hint{
+  margin:12px 0 2px; padding:11px 13px; border-radius:12px; background:var(--accent-weak);
+  font-size:12.5px; line-height:1.65; color:var(--text); word-break:keep-all;
+}
+.hint b{color:var(--accent-2);}
+
+/* ── 필터 ── */
+.modes{display:flex; gap:7px; overflow-x:auto; padding:14px 0 6px; -webkit-overflow-scrolling:touch;}
+.modes::-webkit-scrollbar{display:none;}
+.modes button{
+  flex:0 0 auto; border:1.5px solid var(--line); background:var(--card); border-radius:999px;
+  padding:8px 13px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;
+  transition:background .12s, border-color .12s, color .12s;
+}
+.modes button:active{transform:scale(.97);}
+.modes button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--bg);}
+.modes button .n{opacity:.7; font-weight:600; margin-left:2px;}
+
+/* ── 상태줄 ── */
+.stat{
+  display:flex; align-items:center; gap:10px; padding:8px 2px 6px; font-size:12.5px; color:var(--muted);
+}
+.stat .sp{flex:1;}
+.stat b{color:var(--text); font-size:14px;}
+.stat .ok{color:var(--ok); font-weight:700;}
+.stat .no{color:var(--no); font-weight:700;}
+.stat button{
+  border:1px solid var(--line); background:var(--card); border-radius:9px; padding:5px 9px;
+  font-size:12px; font-weight:600; color:var(--muted); cursor:pointer;
+}
+
+/* ── 문제 카드 ── */
+.qcard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:18px 16px 14px; margin:4px 0 14px;
+  scroll-margin-top:70px;
+}
+.qmeta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
+.qnum{font-size:12.5px; font-weight:800; color:var(--accent-2); letter-spacing:.02em;}
+.qnum s{text-decoration:none; color:var(--muted); font-weight:600;}
+.chip{
+  font-size:11px; font-weight:700; padding:2.5px 8px; border-radius:999px;
+  background:var(--accent-weak); color:var(--accent-2); white-space:nowrap;
+}
+.chip.star{background:var(--warm); color:#8a5a12;}
+[data-theme="dark"] .chip.star{background:#2c2418; color:#e6c07a;}
+.chip.tag{background:transparent; border:1px solid var(--line); color:var(--muted); font-weight:600;}
+.chip.typ{background:transparent; border:1px dashed var(--line); color:var(--muted); font-weight:600;}
+.qtxt{font-size:17px; line-height:1.55; font-weight:700; word-break:keep-all; margin:2px 0 14px;}
+
+.opts{display:flex; flex-direction:column; gap:8px;}
+.opt{
+  display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left;
+  border:1.5px solid var(--line); background:var(--card); border-radius:12px;
+  padding:12px 13px; font-size:15px; line-height:1.5; cursor:pointer; word-break:keep-all;
+  transition:background .12s, border-color .12s;
+}
+.opt .mk{
+  flex:0 0 auto; width:21px; height:21px; border-radius:999px; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;
+  color:var(--muted); margin-top:1px;
+}
+.opt .lb{flex:1;}
+.opt:active{transform:scale(.995);}
+.opt:hover{border-color:var(--accent);}
+.opts.locked .opt{cursor:default;}
+.opts.locked .opt:hover{border-color:var(--line);}
+.ox .opt{justify-content:center; font-size:20px; font-weight:800; padding:16px; }
+.ox .opt .mk{width:26px; height:26px; font-size:15px;}
+
+.opt.right{border-color:var(--ok); background:var(--ok-weak); color:var(--text);}
+.opt.right .mk{border-color:var(--ok); background:var(--ok); color:#fff; font-size:12px;}
+.opt.wrong{border-color:var(--no); background:var(--no-weak); color:var(--text);}
+.opt.wrong .mk{border-color:var(--no); background:var(--no); color:#fff; font-size:12px;}
+.opt.dim{opacity:.55;}
+
+/* ── 해설 ── */
+.fb{
+  margin-top:14px; border-radius:12px; padding:12px 13px; font-size:14px; line-height:1.68;
+  word-break:keep-all; border:1px solid var(--line); background:var(--bg);
+}
+.fb.ok{border-color:var(--ok-line); background:var(--ok-weak);}
+.fb.no{border-color:var(--no-line); background:var(--no-weak);}
+.fb .fbt{font-weight:800; font-size:13.5px; margin-bottom:5px;}
+.fb.ok .fbt{color:var(--ok);}
+.fb.no .fbt{color:var(--no);}
+.fb p{margin:0 0 6px;}
+.fb p:last-child{margin-bottom:0;}
+.fb .note{font-size:12.5px; color:var(--muted); margin-top:7px; padding-top:7px; border-top:1px dashed var(--line);}
+.fb .again{
+  margin-top:9px; border:1px solid var(--line); background:var(--card); border-radius:9px;
+  padding:6px 10px; font-size:12.5px; font-weight:600; color:var(--muted); cursor:pointer;
+}
+
+/* ── 카드 하단 ── */
+.qfoot{display:flex; gap:8px; margin-top:14px;}
+.qfoot button{
+  flex:1; border-radius:12px; padding:12px; font-size:14.5px; font-weight:700; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--card); color:var(--text);
+}
+.qfoot button.primary{background:var(--accent); border-color:var(--accent); color:var(--bg);}
+.qfoot button:disabled{opacity:.4; cursor:default;}
+.qfoot button:active{transform:scale(.985);}
+
+/* ── 번호 그리드 ── */
+.grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(40px, 1fr)); gap:6px;
+  padding:11px; margin:2px 0 12px; background:var(--card); border:1px solid var(--line);
+  border-radius:14px; box-shadow:var(--shadow);
+}
+.grid[hidden]{display:none;}
+.grid button{
+  border:1.5px solid var(--line); background:var(--bg); border-radius:9px; padding:8px 0;
+  font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer;
+}
+.grid button.cur{border-color:var(--accent); color:var(--accent-2); background:var(--accent-weak);}
+.grid button.ok{border-color:var(--ok-line); background:var(--ok-weak); color:var(--ok);}
+.grid button.no{border-color:var(--no-line); background:var(--no-weak); color:var(--no);}
+
+/* ── 결과 ── */
+.endcard{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:22px 18px; margin:6px 0 16px; text-align:center;
+}
+.endkick{font-size:12px; font-weight:800; color:var(--accent-2); letter-spacing:.04em;}
+.endbig{font-size:44px; font-weight:800; line-height:1.15; margin-top:8px; letter-spacing:-0.03em;}
+.endbig span{font-size:20px; color:var(--muted); font-weight:700;}
+.endrate{font-size:14px; color:var(--muted); margin-top:2px;}
+.endmsg{font-size:14px; line-height:1.7; margin:14px 0 0; word-break:keep-all; text-align:left;}
+.endbtns{display:flex; flex-direction:column; gap:8px; margin-top:16px;}
+.endbtns button{
+  border-radius:12px; padding:13px; font-size:14.5px; font-weight:700; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--card); color:var(--text);
+}
+.endbtns button.primary{background:var(--accent); border-color:var(--accent); color:var(--bg);}
+.emptymsg{text-align:center; padding:34px 10px;}
+.emptymsg .big{font-size:34px;}
+.emptymsg p{font-size:14px; color:var(--muted); margin:10px 0 16px;}
+
+footer.foot{margin:26px 0 10px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; line-height:1.7; color:var(--muted);}
+footer.foot a{display:inline-block; font-weight:700; text-decoration:none;}
+footer.foot .small{font-size:12px; margin-top:8px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="inner">
+      <a class="ib" href="horti-story.html" aria-label="원예작물학 스토리로 돌아가기">←</a>
+      <div class="ttl"><b>원예작물학1</b> 과·먹는 부위 퀴즈</div>
+      <a class="ib2" href="index.html">홈으로</a>
+      <button class="ib" id="btn-theme" aria-label="테마 바꾸기">🌙</button>
+    </div>
+  </div>
+  <div class="prog"><i id="pbar"></i></div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kick">🍅 원예작물학1 · 0-2 표 전용</div>
+    <h1>채소의 과(科) 분류 &amp;<br>먹는 부위 퀴즈</h1>
+    <p class="sub">「채소의 식물학적 과(科) 분류」 표와 「먹는 부위 = 저장기관」 표를 <b>42문항</b>으로 옮겼어요. 4지선다, 보기를 누르면 바로 채점하고 한 줄 암기 팁이 붙습니다.</p>
+    <div class="xlinks">
+      <a href="horti-story.html">← 원예작물학 스토리</a>
+      <a href="index.html">🏠 홈으로</a>
+    </div>
+    <div class="hint">
+      <b>푸는 법</b> — 과(科) 이름만 외우면 「같은 과가 아닌 것」에서 무너져요. <b>과 → 대표 채소 → 공통 특징 → 먹는 부위</b> 순서로 머릿속에 붙여 두면, 처음 보는 선지도 원리로 걸러집니다. ★ 표시는 시험에 반복해서 나온 축이에요.
+    </div>
+  </section>
+
+  <div class="modes" id="modes">
+    <button data-mode="all" aria-pressed="true">전체 <span class="n" id="n-all">42</span></button>
+    <button data-mode="star" aria-pressed="false">★ 시험단골 <span class="n" id="n-star">12</span></button>
+    <button data-mode="wrong" aria-pressed="false">틀린 문제 <span class="n" id="n-wrong">0</span></button>
+    <button id="btn-shuffle" aria-pressed="false">🔀 순서 섞기</button>
+    <button id="btn-reset">↺ 초기화</button>
+  </div>
+
+  <div class="stat">
+    <div class="sp">문제 <b id="st-n">1</b> / <b id="st-t">42</b></div>
+    <div class="ok">정답 <span id="st-ok">0</span></div>
+    <div class="no">오답 <span id="st-no">0</span></div>
+    <button id="btn-grid">목록</button>
+  </div>
+
+  <div class="grid" id="grid" hidden></div>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <a href="horti-story.html">← 원예작물학 스토리로 돌아가기</a> · <a href="index.html">홈으로</a>
+    <div class="small">근거: 원예작물학1 스토리 정리 「0-2. ★채소의 식물학적 과(科) 분류」 표 &amp; 「먹는 부위 = 저장기관」 표. 개인 학습용.</div>
+  </footer>
+
+</div>
+
+<script>
+var QS = [
+/* ══════════ 단자엽 / 쌍자엽 큰 그림 ══════════ */
+{id:1, star:true, tag:"단·쌍자엽", type:"mc",
+ q:"채소의 과를 <b>단자엽</b>으로만 묶은 것은?",
+ opts:["벼과 · 토란과 · 백합과 · 생강과","가지과 · 박과 · 배추과 · 콩과","국화과 · 미나리과 · 명아주과","장미과 · 꿀풀과 · 수련과"], a:0,
+ why:"표에서 단자엽은 딱 <b>네 과</b> — 벼과 · 토란과 · 백합과 · 생강과. 「단자엽은 네 과」로 덩어리째 외우면, 나머지는 저절로 쌍자엽이 돼요.",
+ note:"0-2 표 첫 줄부터 마지막 줄까지 단자엽/쌍자엽 표시 그대로."},
+
+{id:2, star:false, tag:"단·쌍자엽", type:"mc",
+ q:"다음 중 <b>쌍자엽</b> 식물이 <b>아닌</b> 것은?",
+ opts:["백합과","가지과","박과","배추과"], a:0,
+ why:"백합과는 <b>단자엽</b>이에요. 양파·마늘처럼 잎이 길쭉하고 잎맥이 나란한 식구들이 단자엽 쪽이에요.",
+ note:"단자엽 네 과 = 벼과·토란과·백합과·생강과."},
+
+{id:3, star:true, tag:"먹는 부위", type:"mc",
+ q:"다음 중 먹는 부위가 <b>뿌리</b>인 채소는?",
+ opts:["고구마","감자","토란","생강"], a:0,
+ why:"<b>고구마만 뿌리(괴근, 눈 없음)</b>. 감자(괴경)·토란(구경)·생강(근경)은 모두 <b>줄기</b>가 변한 것이라 눈이 있어요. 「눈이 있으면 줄기」 하나로 정리됩니다.",
+ note:"★ 감자=괴경(줄기, 눈 있음) / 고구마=괴근(뿌리, 눈 없음)."},
+
+/* ══════════ 벼과 ══════════ */
+{id:4, star:false, tag:"벼과", type:"mc",
+ q:"<b>벼과(화본과)</b>에 속하는 채소로만 묶인 것은?",
+ opts:["단옥수수 · 죽순","토란 · 생강","양파 · 마늘","시금치 · 근대"], a:0,
+ why:"벼과는 <b>단옥수수와 죽순</b> 둘. 토란·생강은 각각 토란과·생강과, 양파·마늘은 백합과, 시금치·근대는 명아주과예요."},
+
+{id:5, star:true, tag:"벼과", type:"mc",
+ q:"<b>단옥수수</b>에서 먹는 부위와 그 저장 양분을 바르게 말한 것은?",
+ opts:["종자 — 배유에 녹말을 저장한다","열매 — 과육에 당을 저장한다","괴경 — 줄기에 녹말을 저장한다","구경 — 알줄기에 녹말을 저장한다"], a:0,
+ why:"단옥수수는 <b>종자(배유)에 녹말</b>을 저장한 채소예요. 우리가 씹는 알갱이가 곧 배유이고, 그 안의 당이 단맛의 정체예요. 열매·괴경·구경은 각각 다른 채소의 이야기.",
+ note:"벼과 줄의 「배유에 녹말 저장」 그대로."},
+
+{id:6, star:false, tag:"벼과", type:"mc",
+ q:"<b>단옥수수</b>의 꽃이 달리는 방식으로 옳은 것은?",
+ opts:["한 그루에 수꽃과 암꽃이 모두 달리는 암수한그루","암그루와 수그루가 따로 있는 암수딴그루","한 꽃에 암술과 수술이 다 있는 양성화만 있다","꽃이 피지 않고 열매만 맺는다"], a:0,
+ why:"위에서 흔들리는 <b>수꽃(수염)</b>, 아래에서 수염을 받는 <b>암꽃(이삭)</b> — 한 그루에 둘 다 있어 <b>암수한그루</b>예요. 박과 채소도 같은 암수한그루라 함께 묶어 외우면 좋아요.",
+ note:"0-2 표 벼과 줄의 「암수한그루」."},
+
+/* ══════════ 토란과 ══════════ */
+{id:7, star:false, tag:"토란과", type:"mc",
+ q:"<b>토란</b>에서 먹는 부위는?",
+ opts:["구경(알줄기)","괴근(뿌리)","인경(비늘줄기)","근경(땅속줄기)"], a:0,
+ why:"토란은 <b>구경(알줄기)</b> — 줄기가 알처럼 둥글게 굵어진 것이라 <b>눈이 있어요</b>. 괴근은 고구마, 인경은 양파·마늘, 근경은 생강 자리예요."},
+
+{id:8, star:false, tag:"토란과", type:"mc",
+ q:"<b>토란</b>과 <b>생강</b>의 공통점으로 옳은 것은?",
+ opts:["둘 다 단자엽 식물이다","둘 다 쌍자엽 식물이다","둘 다 잎을 먹는다","둘 다 뿌리를 먹는다"], a:0,
+ why:"토란과도 생강과도 <b>단자엽</b>이에요. 과는 다르지만(토란과 / 생강과) 같은 단자엽 줄기 — 그래서 「단자엽 네 과」에 나란히 들어 있어요."},
+
+/* ══════════ 백합과 ══════════ */
+{id:9, star:false, tag:"백합과", type:"mc",
+ q:"다음 중 <b>백합과</b> 채소가 <b>아닌</b> 것은?",
+ opts:["생강","양파","마늘","부추"], a:0,
+ why:"생강은 <b>생강과</b>예요. 백합과는 <b>파속(Allium) 식구들</b> — 양파·마늘·파·부추·달래·쪽파·아스파라거스. 「백합과 = 파 냄새 나는 것들」로 묶으면 생강이 걸러져요.",
+ note:"파·쪽파·달래까지 모두 백합과(파속)라는 점이 함정."},
+
+{id:10, star:true, tag:"백합과", type:"mc",
+ q:"<b>양파 · 마늘</b>에서 먹는 부위와 그 정체를 바르게 말한 것은?",
+ opts:["인경 — 잎이 변한 비늘줄기","구경 — 줄기가 알처럼 굵어진 것","괴경 — 줄기 끝이 굵어진 것","괴근 — 뿌리가 굵어진 것"], a:0,
+ why:"양파·마늘은 <b>인경(비늘줄기)</b> — <b>잎</b>이 겹겹이 변해 양분을 저장한 것이에요. 그래서 마늘을 까면 얇은 막이 겹겹이 나오죠. 구경은 토란 자리."},
+
+{id:11, star:false, tag:"백합과", type:"mc",
+ q:"양파·마늘·파·부추·달래·쪽파·아스파라거스가 <b>모두</b> 속한 속(屬)은?",
+ opts:["Allium(파속)","Brassica(배추속)","Raphanus(무속)","Solanum(가지속)"], a:0,
+ why:"백합과 채소는 한결같이 <b>파속(Allium)</b>이에요. Brassica는 배추과(양배추·배추), Raphanus는 무, Solanum은 가지과(토마토·감자)예요.",
+ note:"표의 「모두 파속(Allium)」 그대로 — 속 이름까지 물어볼 수 있어요."},
+
+{id:12, star:false, tag:"백합과", type:"mc",
+ q:"<b>마늘의 쪽쪽이</b> 하나하나의 식물학적 정체는?",
+ opts:["측아(겨드랑이눈)","정아(끝눈)","꽃눈","뿌리"], a:0,
+ why:"마늘 인경은 <b>잎이 변한 비늘줄기</b>이고, 쪽쪽이 하나하나가 <b>겨드랑이눈(측아)</b>이에요. 그래서 한 쪽만 떼어 심어도 새 포기가 나요 — 영양번식이 되는 이유.",
+ note:"먹는 부위 표의 「마늘 쪽쪽이 = 측아」."},
+
+/* ══════════ 생강과 ══════════ */
+{id:13, star:false, tag:"생강과", type:"mc",
+ q:"<b>생강 · 양하</b>에서 먹는 부위는?",
+ opts:["근경(땅속줄기)","괴근(뿌리)","구경(알줄기)","인경(비늘줄기)"], a:0,
+ why:"생강과 양하는 <b>근경(땅속줄기)</b>을 먹어요. 옆으로 뻗으며 굵어진 줄기라 <b>눈이 있고</b>, 그 눈에서 새 싹이 나요."},
+
+/* ══════════ 가지과 ══════════ */
+{id:14, star:false, tag:"가지과", type:"mc",
+ q:"다음 중 <b>가지과</b> 채소가 <b>아닌</b> 것은?",
+ opts:["고구마","고추","토마토","감자"], a:0,
+ why:"고구마는 <b>메꽃과</b>예요. 가지과는 <b>고추·토마토·가지·감자</b> 넷. 고구마는 이름이 비슷한 감자에 끌려 들어오는 함정 선지 1순위예요.",
+ note:"표의 가지과 줄(고추·토마토·가지·감자)과 메꽃과 줄(고구마·공심채)을 짝으로."},
+
+{id:15, star:true, tag:"먹는 부위", type:"mc",
+ q:"<b>감자</b>와 <b>고구마</b>의 먹는 부위를 바르게 짝지은 것은?",
+ opts:["감자 = 괴경(줄기, 눈 있음) / 고구마 = 괴근(뿌리, 눈 없음)",
+       "감자 = 괴근(뿌리, 눈 없음) / 고구마 = 괴경(줄기, 눈 있음)",
+       "둘 다 괴근(뿌리)이다",
+       "둘 다 괴경(줄기)이다"], a:0,
+ why:"<b>감자는 줄기가 굵어진 괴경이라 눈이 있고, 고구마는 뿌리가 굵어진 괴근이라 눈이 없어요.</b> 「눈이 있으면 줄기, 없으면 뿌리」 — 1년에 한 번은 반드시 나오는 비교예요.",
+ note:"★ 비교 블록(감자=괴경 / 고구마=괴근)."},
+
+{id:16, star:false, tag:"가지과", type:"mc",
+ q:"가지과 채소 중 <b>열매가 아닌</b> 부위를 먹는 것은?",
+ opts:["감자","고추","토마토","가지"], a:0,
+ why:"고추·토마토·가지는 <b>열매</b>, <b>감자만 괴경(줄기)</b>을 먹어요. 같은 과 안에서도 먹는 부위가 갈리는 대표 사례.",
+ note:"표의 「셋은 열매, 감자만 괴경」."},
+
+/* ══════════ 국화과 ══════════ */
+{id:17, star:false, tag:"국화과", type:"mc",
+ q:"<b>국화과</b> 채소로만 묶인 것은?",
+ opts:["상추 · 쑥갓 · 치커리","상추 · 시금치 · 근대","쑥갓 · 미나리 · 파슬리","치커리 · 당근 · 샐러리"], a:0,
+ why:"국화과는 <b>상추·쑥갓·엔디브·치커리·머위</b> — 잎·줄기를 먹는 채소가 많은 과예요. 시금치·근대는 명아주과, 미나리·파슬리·당근·샐러리는 미나리과."},
+
+{id:18, star:false, tag:"국화과", type:"mc",
+ q:"다음 중 <b>국화과</b>가 <b>아닌</b> 것은?",
+ opts:["배추","상추","쑥갓","엔디브"], a:0,
+ why:"배추는 <b>배추과(십자화과)</b>예요. 국화과는 상추·쑥갓·엔디브·치커리·머위. 「잎채소라고 다 국화과는 아니다」가 이 문제의 포인트."},
+
+/* ══════════ 메꽃과 ══════════ */
+{id:19, star:false, tag:"메꽃과", type:"mc",
+ q:"<b>고구마 · 공심채</b>가 속한 과는?",
+ opts:["메꽃과","가지과","명아주과","박과"], a:0,
+ why:"고구마는 <b>메꽃과</b>. 나팔꽃과 같은 과라고 생각하면 기억이 오래가요. 가지과(감자)와 헷갈리지 말 것 — 고구마는 뿌리, 감자는 줄기."},
+
+/* ══════════ 명아주과 ══════════ */
+{id:20, star:false, tag:"명아주과", type:"mc",
+ q:"<b>시금치 · 비트 · 근대</b>가 속한 과는?",
+ opts:["명아주과","미나리과","국화과","아욱과"], a:0,
+ why:"셋 다 <b>명아주과</b>예요. 잎을 먹는 시금치·근대에, 뿌리까지 먹는 비트가 한 식구로 붙어 있어요."},
+
+{id:21, star:false, tag:"명아주과", type:"mc",
+ q:"명아주과 채소 중 <b>뿌리와 잎을 함께</b> 이용하는 것은?",
+ opts:["비트","시금치","근대","상추"], a:0,
+ why:"<b>비트</b>는 뿌리(빨간 덩어리)와 잎을 모두 먹어요. 시금치·근대는 잎, 상추는 국화과 잎채소예요.",
+ note:"표 명아주과 줄의 「비트는 뿌리와 잎을 함께 이용」."},
+
+/* ══════════ 미나리과 ══════════ */
+{id:22, star:true, tag:"미나리과", type:"mc",
+ q:"<b>당근 · 샐러리 · 미나리 · 파슬리</b>가 공통으로 가지는 화서(꽃차례)는?",
+ opts:["복산형화서","십자화서","두상화서","총상화서"], a:0,
+ why:"미나리과(산형과)의 표지가 <b>복산형화서</b> — 우산살이 다시 우산처럼 갈라지는 꽃차례예요. 십자화서는 배추과, 두상화서는 국화과, 총상화서는 콩과로 짝지어 두세요.",
+ note:"표 미나리과 줄의 「복산형화서, 무더기로 꽃이 핌」."},
+
+{id:23, star:false, tag:"미나리과", type:"mc",
+ q:"다음 중 <b>미나리과(산형과)</b>가 <b>아닌</b> 것은?",
+ opts:["근대","당근","샐러리","파슬리"], a:0,
+ why:"근대는 <b>명아주과</b>예요. 미나리과는 당근·샐러리·미나리·파슬리 — 이름만 들어도 향이 진한 잎·뿌리 채소들이에요."},
+
+/* ══════════ 박과 ══════════ */
+{id:24, star:false, tag:"박과", type:"mc",
+ q:"다음 중 <b>박과</b> 채소가 <b>아닌</b> 것은?",
+ opts:["오크라","오이","수박","참외"], a:0,
+ why:"오크라는 <b>아욱과</b>예요. 박과는 오이·수박·참외·멜론·호박 — 덩굴이 뻗는 다섯 식구. 오크라는 이름이 낯설어서 오답 선지로 자주 나와요.",
+ note:"표 박과 줄(오이·수박·참외·멜론·호박)과 아욱과 줄(오크라·아욱)."},
+
+{id:25, star:true, tag:"박과", type:"mc",
+ q:"<b>박과</b> 채소의 공통 특징으로 옳은 것은?",
+ opts:["덩굴성이고 암수한그루이며, 접목으로 연작장해를 피한다",
+       "곧게 서서 자라고 암수딴그루이다",
+       "꽃잎 4장이 십자 모양으로 피고 한 종의 변종이 많다",
+       "줄기가 네모나고 향기가 강하다"], a:0,
+ why:"박과의 세 표지 = <b>덩굴성 · 암수한그루 · 접목</b>. 십자꽃은 배추과, 네모 줄기·향기는 꿀풀과예요. 과마다 「표지 하나씩」만 붙잡으면 선지가 바로 갈립니다.",
+ note:"표 박과 줄의 「덩굴성, 암수한그루, 접목으로 연작장해 회피 ★」."},
+
+{id:26, star:false, tag:"박과", type:"mc",
+ q:"박과 채소에서 <b>접목</b>을 하는 가장 큰 이유는?",
+ opts:["연작장해(토양 병해)를 피하려고","열매를 더 크게 만들려고","꽃을 많이 피우려고","당도를 높이려고"], a:0,
+ why:"접목은 <b>튼튼한 대목의 뿌리 힘을 빌리는</b> 기술이에요. 같은 밭에 같은 과를 계속 심으면 병해와 생육장해가 생기는데(연작장해), 대목이 그걸 견뎌 줘요.",
+ note:"표의 「접목으로 연작장해 회피」."},
+
+/* ══════════ 배추과 ══════════ */
+{id:27, star:true, tag:"배추과", type:"mc",
+ q:"<b>양배추 · 브로콜리 · 콜리플라워 · 케일</b>이 모두 <b>한 종</b>의 변종일 때, 그 학명은?",
+ opts:["Brassica oleracea","Brassica rapa","Raphanus sativus","Allium cepa"], a:0,
+ why:"<b>Brassica oleracea</b> 한 종이 잎(케일)·결구(양배추)·꽃봉오리(브로콜리·콜리플라워)·줄기(콜라비)로 갈라진 거예요. Brassica rapa는 배추·순무, Raphanus sativus는 무, Allium cepa는 양파.",
+ note:"표 배추과 줄의 「모두 Brassica oleracea 한 종의 변종 ★★」."},
+
+{id:28, star:true, tag:"배추과", type:"mc",
+ q:"<b>배추과</b>를 <b>십자화과</b>라고 부르는 까닭은?",
+ opts:["꽃잎 4장이 십자 모양으로 달리기 때문","꽃잎이 5장이라 별처럼 보이기 때문","꽃이 두상으로 모여 피기 때문","꽃잎이 없어 꽃받침만 보이기 때문"], a:0,
+ why:"꽃잎 <b>4장이 십자(十) 모양</b>으로 달려서 십자화과예요. 「배추과 = 십자꽃 = Brassica」 세 단어를 한 묶음으로 외우세요.",
+ note:"표의 「꽃잎 4장 십자 모양」."},
+
+{id:29, star:false, tag:"배추과", type:"mc",
+ q:"다음 중 <b>배추과(십자화과)</b>가 <b>아닌</b> 것은?",
+ opts:["상추","배추","갓","콜리플라워"], a:0,
+ why:"상추는 <b>국화과</b>예요. 배추과는 배추·무·순무·갓·양배추·브로콜리·콜리플라워·케일 — 잎·뿌리·꽃봉오리를 먹는 다양한 식구들."},
+
+/* ══════════ 콩과 ══════════ */
+{id:30, star:false, tag:"콩과", type:"mc",
+ q:"<b>콩과</b> 채소의 뿌리에서 공기 중 질소를 고정해 주는 것은?",
+ opts:["뿌리혹박테리아","균근균(마이코라이자)","방선균","효모"], a:0,
+ why:"콩과 뿌리에 혹을 만들며 사는 <b>뿌리혹박테리아</b>가 공기 중 질소를 식물이 쓸 수 있는 형태로 바꿔 줘요. 그래서 콩과를 심으면 땅이 질소로 부유해져요.",
+ note:"표 콩과 줄(강낭콩·완두·대두·땅콩)의 「뿌리혹박테리아로 질소 고정」."},
+
+{id:31, star:false, tag:"콩과", type:"mc",
+ q:"다음 중 <b>콩과</b> 채소가 <b>아닌</b> 것은?",
+ opts:["아욱","강낭콩","완두","땅콩"], a:0,
+ why:"아욱은 <b>아욱과</b>(오크라와 한 식구)예요. 콩과는 강낭콩·완두·대두·땅콩 — 꼬투리에 열매가 들어가는 식구들이에요."},
+
+/* ══════════ 아욱과 ══════════ */
+{id:32, star:false, tag:"아욱과", type:"mc",
+ q:"<b>오크라 · 아욱</b>이 속한 과는?",
+ opts:["아욱과","콩과","꿀풀과","초롱꽃과"], a:0,
+ why:"둘 다 <b>아욱과</b>예요. 오크라가 「콩과 아닌가?」 헷갈리게 생겼지만, 꼬투리 모양만 닮았을 뿐 아욱과랍니다."},
+
+/* ══════════ 장미과 ══════════ */
+{id:33, star:true, tag:"장미과", type:"mc",
+ q:"<b>딸기</b>에서 먹는 부분의 식물학적 정체는?",
+ opts:["화탁(꽃턱)이 비대한 위과(헛열매)","씨방이 자란 진과(참열매)","꽃받침이 자란 것","뿌리가 비대한 괴근"], a:0,
+ why:"딸기 겉면의 작은 점들이 <b>진짜 씨앗</b>이고, 우리가 먹는 빨간 살은 <b>화탁이 부푼 헛열매(위과)</b>예요. 「딸기 = 화탁 = 위과」로 묶어 외우세요.",
+ note:"표 장미과 줄의 「화탁이 비대한 위과」."},
+
+{id:34, star:false, tag:"장미과", type:"mc",
+ q:"채소 가운데 <b>드물게 장미과</b>에 속하는 것은?",
+ opts:["딸기","토마토","오이","상추"], a:0,
+ why:"채소 중 장미과는 <b>딸기 하나</b>. 토마토는 가지과, 오이는 박과, 상추는 국화과예요. 「장미과 채소 = 딸기」로 1:1로 외우면 끝."},
+
+/* ══════════ 초롱꽃과 ══════════ */
+{id:35, star:false, tag:"초롱꽃과", type:"mc",
+ q:"<b>잔대 · 더덕 · 도라지</b>가 속한 과는?",
+ opts:["초롱꽃과","꿀풀과","두릅나무과","수련과"], a:0,
+ why:"셋 다 <b>초롱꽃과</b>예요. 초롱꽃처럼 종 모양 꽃이 피는 과 — 뿌리를 나물로 먹는 산나물 삼총사라고 묶어 두세요."},
+
+/* ══════════ 꿀풀과 ══════════ */
+{id:36, star:true, tag:"꿀풀과", type:"mc",
+ q:"<b>꿀풀과</b> 채소의 특징과 대표 작물을 바르게 묶은 것은?",
+ opts:["줄기가 네모나고 향기가 강하며, 박하·바질·로즈마리·잎들깨·방아잎이 속한다",
+       "덩굴성이고 암수한그루이며, 오이·호박이 속한다",
+       "뿌리혹으로 질소를 고정하며, 완두·땅콩이 속한다",
+       "꽃잎 4장이 십자 모양이며, 배추·무가 속한다"], a:0,
+ why:"꿀풀과의 표지는 <b>네모난 줄기 + 강한 향기</b> — 박하·바질·로즈마리·세이지·잎들깨·방아잎이 다 향신 초본이에요. 줄기를 만져 보면 각이 진 게 느껴져요.",
+ note:"표 꿀풀과 줄의 「줄기가 네모, 향기」."},
+
+/* ══════════ 두릅나무과 · 수련과 · 고비/고사리/돌나물과 ══════════ */
+{id:37, star:false, tag:"두릅나무과", type:"mc",
+ q:"<b>땅두릅 · 두릅나무</b>가 속한 과는?",
+ opts:["두릅나무과","초롱꽃과","아욱과","수련과"], a:0,
+ why:"이름 그대로 <b>두릅나무과</b>예요. 봄철 새순을 먹는 식구들이라 「두릅은 두릅나무과」로 한 번에 붙여 두면 돼요."},
+
+{id:38, star:false, tag:"수련과", type:"mc",
+ q:"다음 중 <b>수련과</b>에 속하는 채소는?",
+ opts:["연","고사리","돌나물","고비"], a:0,
+ why:"<b>연</b>이 수련과예요. 고사리·고비·돌나물은 각각 고사리과·고비과·돌나물과로 따로 있어요. 물 위에 피는 수련과 연꽃을 겹쳐 두면 기억이 쉬워요."},
+
+{id:39, star:false, tag:"고비·고사리·돌나물과", type:"mc",
+ q:"<b>고비 · 고사리 · 돌나물</b>의 과를 바르게 짝지은 것은?",
+ opts:["고비 = 고비과 / 고사리 = 고사리과 / 돌나물 = 돌나물과",
+       "셋 다 고사리과",
+       "고비 = 돌나물과 / 고사리 = 고비과 / 돌나물 = 고사리과",
+       "셋 다 돌나물과"], a:0,
+ why:"이름이 곧 과 이름이에요 — <b>고비과 · 고사리과 · 돌나물과</b>. 셋을 한 칸에 묶어 두었지만 각각 다른 과라는 점이 함정이에요.",
+ note:"표 마지막 줄(고비과 / 고사리과 / 돌나물과) 그대로."},
+
+/* ══════════ 먹는 부위 종합 ══════════ */
+{id:40, star:true, tag:"먹는 부위", type:"mc",
+ q:"다음 중 저장기관에 <b>눈이 없는</b> 채소는?",
+ opts:["고구마(괴근)","감자(괴경)","토란(구경)","생강(근경)"], a:0,
+ why:"<b>고구마만 눈이 없어요.</b> 괴근은 뿌리라 눈이 없고, 괴경·구경·근경은 모두 줄기라 눈이 있어요. 「뿌리는 눈이 없다」 한 줄이면 충분합니다.",
+ note:"★ 먹는 부위 표의 「눈이 있나」 열."},
+
+{id:41, star:false, tag:"먹는 부위", type:"mc",
+ q:"먹는 부위의 짝이 <b>옳지 않은</b> 것은?",
+ opts:["단옥수수 — 괴근","마늘 — 인경","토란 — 구경","생강 — 근경"], a:0,
+ why:"단옥수수는 <b>종자(배유)</b>를 먹어요. 괴근은 고구마 자리. 나머지 셋(마늘-인경, 토란-구경, 생강-근경)은 표 그대로 맞는 짝이에요.",
+ note:"벼과(종자) ↔ 메꽃과(괴근)를 바꿔 놓은 전형적인 함정."},
+
+{id:42, star:false, tag:"먹는 부위", type:"mc",
+ q:"<b>생강</b>처럼 땅속줄기가 옆으로 뻗으며 굵어진 저장기관은?",
+ opts:["근경","구경","괴경","괴근"], a:0,
+ why:"옆으로 뻗는 땅속줄기가 굵어지면 <b>근경</b>, 줄기 끝이 공처럼 굵어지면 괴경, 줄기가 알처럼 둥글게 굵어지면 구경, 뿌리가 굵어지면 괴근이에요. 생강은 근경의 대표.",
+ note:"표 먹는 부위 열의 이름 구분."}
+];
+
+/* ══════════ 상태 ══════════ */
+var KEY = 'hw_horti_family_quiz_v1';
+var THEME_KEY = 'hw_theme_v1';
+var QMAP = {};
+for (var i = 0; i < QS.length; i++) QMAP[QS[i].id] = QS[i];
+var NUM = ['①','②','③','④'];
+
+var S = { ans:{}, mode:'all', shuffle:false, seed:0, queue:[], idx:0 };
+(function load(){
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      S.ans = raw.ans || {};
+      S.shuffle = !!raw.shuffle;
+      S.seed = raw.seed || 0;
+      if (raw.queue && raw.queue.length) { S.queue = raw.queue; S.idx = raw.idx || 0; S.mode = raw.mode || 'all'; }
+    }
+  } catch(e){}
+})();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ── 시드 섞기 (새로고침해도 순서 유지) ── */
+function rng(seed){ var a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffleArr(arr, seed){
+  var r = rng(seed || 1), a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+function isWrong(q){ var v = S.ans[q.id]; return v !== undefined && v !== null && v !== q.a; }
+function wrongCount(){ var n = 0; for (var i = 0; i < QS.length; i++) if (isWrong(QS[i])) n++; return n; }
+function starIds(){ return QS.filter(function(q){ return q.star; }).map(function(q){ return q.id; }); }
+function allIds(){ return QS.map(function(q){ return q.id; }); }
+function wrongIds(){ return QS.filter(isWrong).map(function(q){ return q.id; }); }
+
+function buildQueue(mode, keepIdx){
+  S.mode = mode || S.mode;
+  var ids = S.mode === 'star' ? starIds() : (S.mode === 'wrong' ? wrongIds() : allIds());
+  if (S.shuffle) ids = shuffleArr(ids, S.seed || 1);
+  S.queue = ids;
+  S.idx = keepIdx || 0;
+  save();
+}
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+/* ══════════ 렌더 ══════════ */
+var stage = document.getElementById('stage');
+var pbar = document.getElementById('pbar');
+var gridEl = document.getElementById('grid');
+
+function counts(){
+  var ok = 0, no = 0, done = 0;
+  for (var i = 0; i < S.queue.length; i++) {
+    var q = QMAP[S.queue[i]], v = S.ans[q.id];
+    if (v === undefined || v === null) continue;
+    done++; if (v === q.a) ok++; else no++;
+  }
+  return { ok:ok, no:no, done:done, len:S.queue.length };
+}
+
+function renderStat(){
+  var c = counts();
+  document.getElementById('st-n').textContent = Math.min(S.idx + 1, Math.max(1, c.len));
+  document.getElementById('st-t').textContent = c.len;
+  document.getElementById('st-ok').textContent = c.ok;
+  document.getElementById('st-no').textContent = c.no;
+  var pct = c.len ? Math.round(c.done / c.len * 100) : 0;
+  if (S.idx >= c.len) pct = 100;
+  pbar.style.width = pct + '%';
+  document.getElementById('n-all').textContent = QS.length;
+  document.getElementById('n-star').textContent = starIds().length;
+  document.getElementById('n-wrong').textContent = wrongCount();
+  var btns = document.querySelectorAll('#modes button[data-mode]');
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === S.mode ? 'true' : 'false');
+  document.getElementById('btn-shuffle').setAttribute('aria-pressed', S.shuffle ? 'true' : 'false');
+}
+
+function renderGrid(){
+  if (gridEl.hidden) return;
+  var h = '';
+  for (var i = 0; i < S.queue.length; i++) {
+    var q = QMAP[S.queue[i]], v = S.ans[q.id], cls = '';
+    if (v !== undefined && v !== null) cls = (v === q.a) ? ' ok' : ' no';
+    if (i === S.idx) cls += ' cur';
+    h += '<button data-jump="' + i + '" class="' + cls.trim() + '">' + (i + 1) + '</button>';
+  }
+  gridEl.innerHTML = h;
+}
+
+function render(){
+  renderStat();
+  renderGrid();
+  var len = S.queue.length;
+  if (!len) { renderEmpty(); return; }
+  if (S.idx >= len) { renderEnd(); return; }
+  renderQ();
+}
+
+function renderEmpty(){
+  var msg = S.mode === 'wrong'
+    ? '<div class="emptymsg"><div class="big">🎉</div><p>틀린 문제가 없어요.<br>전체 문제로 넘어가 볼까요?</p><button class="primary" data-mode="all" style="border-radius:12px;padding:12px 18px;font-weight:700;border:1.5px solid var(--accent);background:var(--accent);color:var(--bg)">전체 문제 풀기</button></div>'
+    : '<div class="emptymsg"><div class="big">🍅</div><p>문항을 불러오지 못했어요.</p></div>';
+  stage.innerHTML = msg;
+  pbar.style.width = '0%';
+}
+
+function renderQ(){
+  var q = QMAP[S.queue[S.idx]];
+  var v = S.ans[q.id];
+  var answered = (v !== undefined && v !== null);
+  var isOX = q.type === 'ox';
+  var h = '';
+  h += '<article class="qcard" id="qcard">';
+  h += '<div class="qmeta">';
+  h += '<span class="qnum">Q' + (S.idx + 1) + '<s> / ' + S.queue.length + '</s></span>';
+  if (q.star) h += '<span class="chip star">★ 시험단골</span>';
+  h += '<span class="chip tag">' + esc(q.tag) + '</span>';
+  h += '<span class="chip typ">' + (isOX ? 'O/X' : '4지선다') + '</span>';
+  h += '</div>';
+  h += '<h2 class="qtxt">' + q.q + '</h2>';
+  h += '<div class="opts' + (answered ? ' locked' : '') + (isOX ? ' ox' : '') + '">';
+  for (var i = 0; i < q.opts.length; i++) {
+    var cls = 'opt';
+    var mk = isOX ? (i === 0 ? 'O' : 'X') : NUM[i];
+    if (answered) {
+      if (i === q.a) cls += ' right';
+      else if (i === v) cls += ' wrong';
+      else cls += ' dim';
+      if (i === q.a) mk = '✓';
+      else if (i === v) mk = '✕';
+    }
+    h += '<button class="' + cls + '" data-opt="' + i + '">' + ((isOX && !answered) ? '' : '<span class="mk">' + mk + '</span>') + '<span class="lb">' + esc(q.opts[i]) + '</span></button>';
+  }
+  h += '</div>';
+
+  if (answered) {
+    var ok = (v === q.a);
+    h += '<div class="fb ' + (ok ? 'ok' : 'no') + '">';
+    h += '<div class="fbt">' + (ok ? '✓ 정답' : '✕ 오답 — 정답은 ' + (isOX ? (q.opts[q.a] === 'O' ? 'O' : 'X') : NUM[q.a] + ' ' + esc(q.opts[q.a]))) + '</div>';
+    h += '<p>' + q.why + '</p>';
+    if (q.note) h += '<p class="note">※ ' + esc(q.note) + '</p>';
+    h += '<button class="again" data-again="1">이 문제만 다시 풀기</button>';
+    h += '</div>';
+  }
+
+  h += '<div class="qfoot">';
+  h += '<button data-nav="-1"' + (S.idx === 0 ? ' disabled' : '') + '>← 이전</button>';
+  var last = (S.idx === S.queue.length - 1);
+  h += '<button class="primary" data-nav="1">' + (last ? '결과 보기 →' : '다음 문제 →') + '</button>';
+  h += '</div>';
+  h += '</article>';
+  stage.innerHTML = h;
+}
+
+function renderEnd(){
+  var c = counts();
+  var rate = c.len ? Math.round(c.ok / c.len * 100) : 0;
+  var wn = wrongCount();
+  var msg;
+  if (rate === 100) msg = '전부 맞았어요. 이 표는 끝났다고 봐도 돼요 — 대신 <b>과별 공통 특징</b>(Brassica·Allium·복산형화서·접목)을 소리 내어 한 번 더 말해 보세요.';
+  else if (rate >= 80) msg = '거의 잡았어요. 남은 오답만 <b>틀린 문제 다시 풀기</b>로 한 바퀴 돌리면 돼요. 해설의 「왜 그 과인지」를 같이 읽으면 더 오래 남아요.';
+  else if (rate >= 60) msg = '절반은 넘었어요. 틀린 문제의 <b>태그(과 이름)</b>를 보면 약한 과가 그대로 보여요 — 그 과의 대표 채소를 먼저 외우고 다시 오세요.';
+  else msg = '아직 낯설어도 괜찮아요. 0-2 표를 한 번 읽고 오면 정답률이 확 올라요. <b>감자/고구마 · Brassica · Allium · 복산형화서</b> 네 축부터 잡으세요.';
+
+  var h = '<article class="endcard">';
+  h += '<div class="endkick">결과</div>';
+  h += '<div class="endbig">' + c.ok + '<span> / ' + c.len + '</span></div>';
+  h += '<div class="endrate">정답률 ' + rate + '%</div>';
+  h += '<p class="endmsg">' + msg + '</p>';
+  h += '<div class="endbtns">';
+  if (wn) h += '<button class="primary" data-mode="wrong">틀린 문제만 다시 풀기 (' + wn + ')</button>';
+  h += '<button data-mode="star">★ 시험단골만 풀기</button>';
+  h += '<button data-mode="all">전체 처음부터</button>';
+  h += '<a href="horti-story.html" style="display:block;border-radius:12px;padding:13px;font-size:14.5px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--text);text-decoration:none">← 원예작물학 스토리로</a>';
+  h += '</div>';
+  h += '</article>';
+  stage.innerHTML = h;
+  pbar.style.width = '100%';
+}
+
+/* ══════════ 이벤트 ══════════ */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('button');
+  if (!t) return;
+
+  if (t.hasAttribute('data-opt')) {
+    if (S.idx >= S.queue.length) return;
+    var q = QMAP[S.queue[S.idx]];
+    if (S.ans[q.id] !== undefined && S.ans[q.id] !== null) return;
+    S.ans[q.id] = Number(t.getAttribute('data-opt'));
+    save(); render();
+    return;
+  }
+  if (t.hasAttribute('data-again')) {
+    var q2 = QMAP[S.queue[S.idx]];
+    delete S.ans[q2.id]; save(); render();
+    return;
+  }
+  if (t.hasAttribute('data-nav')) {
+    var d = Number(t.getAttribute('data-nav'));
+    if (d > 0) S.idx = Math.min(S.queue.length, S.idx + 1);
+    else S.idx = Math.max(0, S.idx - 1);
+    save(); render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (t.hasAttribute('data-mode')) {
+    var m = t.getAttribute('data-mode');
+    if (m === 'wrong' && wrongCount() === 0) { buildQueue('wrong'); render(); return; }
+    buildQueue(m, 0); render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (t.hasAttribute('data-jump')) {
+    S.idx = Number(t.getAttribute('data-jump'));
+    save(); render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('btn-grid').onclick = function(){
+  gridEl.hidden = !gridEl.hidden;
+  this.textContent = gridEl.hidden ? '목록' : '닫기';
+  renderGrid();
+};
+
+document.getElementById('btn-shuffle').onclick = function(){
+  S.shuffle = !S.shuffle;
+  if (S.shuffle) S.seed = (Date.now() % 1000000) || 7;
+  buildQueue(S.mode, 0);
+  render();
+};
+
+document.getElementById('btn-reset').onclick = function(){
+  if (!confirm('이 퀴즈의 정답·오답 기록을 모두 지울까요?')) return;
+  S.ans = {}; S.idx = 0;
+  buildQueue(S.mode, 0);
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+/* ── 테마 ── */
+var theme = 'light';
+try { theme = JSON.parse(localStorage.getItem(THEME_KEY) || '"light"') || 'light'; } catch(e){}
+document.documentElement.setAttribute('data-theme', theme);
+function paintThemeBtn(){ document.getElementById('btn-theme').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+paintThemeBtn();
+document.getElementById('btn-theme').onclick = function(){
+  theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem(THEME_KEY, JSON.stringify(theme)); } catch(e){}
+  paintThemeBtn();
+};
+
+/* ── 시작 ── */
+if (!S.queue.length) buildQueue(S.mode || 'all', 0);
+if (S.idx > S.queue.length) S.idx = S.queue.length;
+render();
+</script>
+</body>
+</html>
