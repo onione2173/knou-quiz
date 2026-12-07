@@ -272,11 +272,12 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
   transform:translateY(105%); transition:transform .24s cubic-bezier(.2,.8,.3,1);
   padding:0 16px calc(14px + env(safe-area-inset-bottom));
   max-height:74vh; display:flex; flex-direction:column;
+  max-width:720px; margin:0 auto;
 }
 .termsheet.open{transform:translateY(0);}
 .termsheet.dragging{transition:none;}
 .tsgrab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:8px auto 2px; touch-action:none;}
-.tshd{display:flex;align-items:flex-start;gap:10px;padding:6px 0 4px; touch-action:none;}
+.tshd{display:flex;align-items:flex-start;gap:10px;padding:3px 0 2px; touch-action:none;}
 .tshd>div{flex:1;min-width:0;}
 .tsterm{font-size:19px;font-weight:800;line-height:1.35;color:var(--accent-2);word-break:keep-all;}
 .tshan{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.5;}
@@ -285,8 +286,8 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
   border:1px solid var(--line); background:var(--bg); color:var(--muted);
   font-size:17px; line-height:1; cursor:pointer;
 }
-.tsbody{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px 0 2px;}
-.tseasy{margin:6px 0 10px; font-size:16px; line-height:1.62; font-weight:600;}
+.tsbody{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 0 2px;}
+.tseasy{margin:5px 0 10px; font-size:16px; line-height:1.62; font-weight:600;}
 .tstip{
   padding:11px 13px; border-radius:12px; background:var(--warm);
   border:1px solid var(--warm-line); font-size:13.5px; line-height:1.72;
