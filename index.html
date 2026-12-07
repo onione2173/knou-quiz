@@ -1082,7 +1082,7 @@ function renderHome(){
       }).join('') : '<div class="empty">아직 기록이 없습니다.<br>첫 문제를 풀어 보세요.</div>') +
     '</div>' +
 
-    '<div class="footer">' + (CS().srcNote ? esc(CS().srcNote) : '출처: U-KNOU 캠퍼스 ' + esc(CS().name) + ' 강의자료실 기출문제·정답표와 01~15강 강의록<br>기출은 정답표와 대조해 만들었고, 강의록 문제는 강의록 본문을 근거로 출제한 예상문제입니다.') + '<br>' +
+    '<div class="footer">' + (CS().srcNote ? CS().srcNote : '출처: U-KNOU 캠퍼스 ' + esc(CS().name) + ' 강의자료실 기출문제·정답표와 01~15강 강의록<br>기출은 정답표와 대조해 만들었고, 강의록 문제는 강의록 본문을 근거로 출제한 예상문제입니다.') + '<br>' +
       '<a class="link" href="#" id="btn-reset">학습 기록 초기화</a></div>' +
   '</div>';
 
