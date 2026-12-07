@@ -137,6 +137,26 @@ select{
   box-shadow:0 8px 22px rgba(59,91,219,.30);
 }
 [data-theme="dark"] .storybanner.edu{background:linear-gradient(135deg,#2f49b0,#182456);}
+/* 2차 기말 3과목 정리본 배너 */
+.storybanner.stat{
+  background:linear-gradient(135deg,#3b5bdb,#25317a);
+  box-shadow:0 8px 22px rgba(59,91,219,.28);
+}
+[data-theme="dark"] .storybanner.stat{background:linear-gradient(135deg,#4155c8,#1d2450);}
+.storybanner.env{
+  background:linear-gradient(135deg,#3f8f4a,#1f5c33);
+  box-shadow:0 8px 22px rgba(63,143,74,.28);
+}
+[data-theme="dark"] .storybanner.env{background:linear-gradient(135deg,#357a41,#173f24);}
+.storybanner.life{
+  background:linear-gradient(135deg,#b8503a,#7d3120);
+  box-shadow:0 8px 22px rgba(184,80,58,.26);
+}
+[data-theme="dark"] .storybanner.life{background:linear-gradient(135deg,#9c4530,#57200f);}
+.storybanners-head{
+  margin:20px 0 0; font-size:12.5px; font-weight:800; letter-spacing:.02em;
+  color:var(--accent-2);
+}
 
 /* 오답노트 복사 */
 .copypanel .copybar{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
@@ -993,6 +1013,29 @@ function renderHome(){
       '<span class="sic">📖</span>' +
       '<span class="stx"><b>식용작물학1 스토리 정리</b>' +
       '<small>15강 스토리 + 용어 탭 사전 + 치트시트 + O/X 20문항 · 시험 전날용</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
+
+    '<div class="storybanners-head">📚 2차 기말(12/13) 3과목 — 1회독 이해·암기 정리본</div>' +
+
+    '<a class="storybanner stat" href="./stat-story.html">' +
+      '<span class="sic">📊</span>' +
+      '<span class="stx"><b>생물통계학 정리 (예시문제 54개)</b>' +
+      '<small>15강 스토리 + 자유도·분산분석표 도해 + 기호 직관 + 치트시트 · 누르면 바로 채점</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
+
+    '<a class="storybanner env" href="./env-story.html">' +
+      '<span class="sic">♻️</span>' +
+      '<span class="stx"><b>환경친화형농업 정리 (예시문제 34개)</b>' +
+      '<small>토양·시설재배 염류·작부체계·천적·유기축산·인증 + 기출 그대로 + 치트시트</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
+
+    '<a class="storybanner life" href="./life-story.html">' +
+      '<span class="sic">🌿</span>' +
+      '<span class="stx"><b>생활원예 정리 (예시문제 47개)</b>' +
+      '<small>식물 분류·기관·꽃과 열매·난·잔디·블루베리·수경재배 + 2025·2026 복기 + 치트시트</small></span>' +
       '<span class="sgo">열기 ›</span>' +
     '</a>' +
 
