@@ -2803,6 +2803,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
     }
     if (!n) html = '<div class="glempty">찾는 용어가 없어요. 다른 말로 검색해 보세요.</div>';
     gllist.innerHTML = html;
+    gllist.scrollTop = 0;
     glcount.textContent = (q ? n + '개 찾음 · ' : '') + '전체 ' + TERMS.length + '개';
   }
 
