@@ -473,11 +473,14 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 <thead><tr><th>대표값</th><th>계산</th><th>강점</th><th>약점</th></tr></thead>
 <tbody>
 <tr><td><strong>산술평균</strong> x̄</td><td>모든 값의 합 ÷ 개수</td><td>모든 값을 반영, 계산이 쉬움</td><td><strong>특이값에 크게 흔들림</strong></td></tr>
-<tr><td><strong>중앙값</strong></td><td>크기 순서로 세운 가운데 값 (짝수면 두 값의 평균)</td><td>특이값에 <strong>거의 안 흔들림</strong></td><td>값 전체를 쓰지 않음</td></tr>
-<tr><td><strong>최빈값</strong></td><td>가장 자주 나오는 값</td><td>범주형에도 쓸 수 있음</td><td>여러 개일 수 있음</td></tr>
+<tr><td><strong>중앙값</strong> x̃</td><td>크기 순서로 세운 가운데 값 (짝수면 두 값의 평균)</td><td>특이값에 <strong>거의 안 흔들림</strong></td><td>값 전체를 쓰지 않음</td></tr>
+<tr><td><strong>최빈값</strong> x̂</td><td>가장 자주 나오는 값</td><td>범주형에도 쓸 수 있음</td><td>여러 개일 수 있음</td></tr>
 </tbody></table></div>
 <div class="kbox why"><span class="kt">왜 이렇게 이해하면 되나</span>
 <p><strong>평균 = 물 나눠 담기.</strong> 컵마다 물 높이가 다르면, 전부 부어서 똑같은 높이로 다시 나눠 담는 게 평균이에요. 그래서 <strong>한 컵이 유난히 크면</strong> 모든 컵 높이가 올라가요(이상치에 민감). <strong>중앙값 = 줄 세우기.</strong> 키 순서로 줄 세웠을 때 가운데 사람 — 한 명이 거인이어도 가운데 사람은 그대로예요. <strong>최빈값 = 제일 많이 팔린 사이즈.</strong> 신발가게에서 가장 많이 나간 260mm.</p></div>
+<div class="kbox mem"><span class="kt">용어 정리 — 기호 3종 · 최빈값이 몇 개냐에 따라</span>
+<p><strong>기호로 구분해요.</strong> 평균 <strong>x̄</strong>(엑스 바, x 위에 막대) · 중앙값 <strong>x̃</strong>(엑스 웨이브, x 위에 물결) · 최빈값 <strong>x̂</strong>(엑스 캡, x 위에 모자). 글자 모양만 보고 셋을 가르는 선지가 나와요.</p>
+<p><strong>최빈값은 몇 개냐에 따라 이름이 달라요.</strong> 가장 자주 나온 값이 <strong>1개면 유니모드</strong>(unimode · 단봉, 봉우리 하나) · <strong>2개면 바이모드</strong>(bimode · 쌍봉) · <strong>3개면 트리모드</strong>(trimode) · <strong>여러 개면 멀티모드</strong>(multimode · 다봉)예요. 모든 값이 똑같이 한 번씩만 나오면 <strong>최빈값이 아예 없을 수도</strong> 있어요.</p></div>
 <p><strong>정규분포에서는 셋이 같아요.</strong> 좌우 대칭인 종 모양이면 평균=중앙값=최빈값이 한 점에서 만나요. 이건 그대로 선지가 돼요. 그리고 <strong>도수분포표에서 평균</strong>을 구할 때는 원자료가 없으니 <strong>계급값</strong>에 도수를 곱해 더해요 — 그래서 실제 평균과 <strong>약간의 오차</strong>가 생겨요.</p>
 
 <div class="kbox warn"><span class="kt">⭐ 교수님 강조 · 시험 출제 포인트 — 산술평균의 2대 성질</span>
