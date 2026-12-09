@@ -938,6 +938,43 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 <p>그 흩어짐을 <strong>표준오차</strong>(SE, Standard Error)라고 하고 <strong>σ ÷ √n</strong>으로 구해요. n을 4배로 늘리면 SE는 절반이 돼요(√4=2). 이게 "표본을 많이 뽑을수록 정확해진다"의 수학이에요.</p>
 <div class="kbox warn"><span class="kt">표준편차 vs 표준오차 — 가장 많이 헷갈리는 짝</span>
 <p><strong>표준편차(SD)</strong>는 <strong>개별 값</strong>이 평균에서 얼마나 흩어졌나(내 사과 하나하나가 얼마나 들쭉날쭉한가). <strong>표준오차(SE)</strong>는 <strong>표본평균</strong>이 모평균에서 얼마나 흔들리나(내 조사 결과가 얼마나 믿을 만한가). 그래서 SE = SD/√n이고, n이 커지면 0에 가까워져요.</p></div>
+
+<h2 id="c6a2">원리: 왜 σ² ÷ n이고, 왜 √n으로 나누나 — 사과 바구니 이야기</h2>
+<p>공식만 외우면 시험장에서 <strong>분산에 n을 나누는지, 표준편차에 n을 나누는지</strong>에서 손이 먼저 멈춰요. 사과 바구니 하나로 끝까지 가 봅시다.</p>
+<ol class="steps">
+<li><strong>사과 밭(모집단)의 사과는 한 알 한 알이 들쭉날쭉해요.</strong> 큰 것도 작은 것도 섞여 있어서 사과 무게가 퍼진 정도가 <strong>분산 σ²</strong>이고, 그 퍼짐을 원래 단위(그램)로 되돌린 것이 <strong>표준편차 σ</strong>예요. 이건 <strong>사과 한 알</strong>이 평균에서 얼마나 흔들리는지예요.</li>
+<li><strong>이번엔 n알씩 바구니에 담아 평균을 내요.</strong> 그런 바구니를 여러 개 만들어 평균만 쭉 늘어놓으면, 큰 사과 하나가 들어와도 작은 사과가 같이 들어와 서로 깎아요. 그래서 <strong>바구니 평균들</strong>은 사과 한 알보다 훨씬 얌전해요. 얼마나 얌전해지나? <strong>바구니 크기 n으로 나눈 만큼</strong>이에요. → <strong>표본평균들의 분산 = σ² ÷ n</strong></li>
+<li><strong>그런데 분산은 제곱이라 숫자가 부풀어 있어요.</strong> 그램² 단위라 그대로는 못 읽죠. 원래 단위로 돌리려고 통째로 루트(√)를 씌워요. 분자 σ²은 제곱이 벗겨져 σ가 되고, 분모 n은 루트를 못 벗고 √n이 돼요. → <strong>표준오차 = σ ÷ √n</strong>. <strong>분모의 n이 √n으로 바뀐다</strong> — 여기가 함정이에요. n이 아니라 √n으로 나눠요.</li>
+<li><strong>그래서 이름이 '표준오차'예요.</strong> 이 값은 사과 한 알이 들쭉날쭉한 정도가 아니라, <strong>내 바구니 평균이 진짜 평균에서 얼마나 빗나가나(오차)</strong>를 재는 값이에요. 그래서 표준편차(SD)와 구별해 <strong>표준오차(SE, Standard Error)</strong>라고 불러요. 많이 뽑을수록(n이 클수록) 분모 √n이 커져 오차는 작아지고, n을 <strong>4배</strong>로 늘리면 √4 = 2라서 SE는 <strong>딱 절반</strong>이 돼요.</li>
+</ol>
+<div class="kbox warn"><span class="kt">헷갈림 방지 — s²(표본분산) vs σ²_x̄(표본평균의 분산)</span>
+<ul>
+<li><strong>s² = 사과 한 바구니 안쪽의 퍼짐.</strong> 한 바구니 안에서 평균을 먼저 하나 뽑아 썼으니 그만큼 빼고, <strong>자유도 n − 1</strong>로 나눠요.</li>
+<li><strong>σ²_x̄ = 여러 바구니 평균들의 퍼짐.</strong> 바구니 평균들을 늘어놓고 그 흩어짐을 보는 것이라 평균을 더 쓴 것이 없어요. 그래서 <strong>자유도 없이 그냥 n</strong>으로 나눠요(σ² ÷ n).</li>
+</ul>
+<p><strong>한 줄 암기:</strong> <strong>한 바구니 안 = n − 1</strong>, <strong>바구니들 사이 = n</strong>.</p>
+</div>
+<div class="kbox mem"><span class="kt">{2, 4, 6} 검산 예시 — σ² ÷ n을 숫자로 끝까지 확인</span>
+<p>모집단이 딱 세 개, <strong>{2, 4, 6}</strong>이라고 해요. 이만큼 작으면 공식이 맞는지 손으로 다 확인할 수 있어요.</p>
+<ol>
+<li><strong>모평균 μ</strong> = (2 + 4 + 6) ÷ 3 = <strong>4</strong></li>
+<li><strong>모분산 σ²</strong> = ((2−4)² + (4−4)² + (6−4)²) ÷ 3 = (4 + 0 + 4) ÷ 3 = <strong>8/3</strong> — 모집단을 <strong>전부</strong> 썼으니 n − 1이 아니라 <strong>3으로</strong> 나눠요.</li>
+</ol>
+<p>이제 <strong>n = 2알씩</strong> 담아요. 한 알 뽑고 다시 넣고 또 뽑는(복원추출) 방식이면 표본은 3 × 3 = <strong>9가지</strong>이고, 그 평균 x̄는 이렇게 나와요.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>첫째 ↓ 둘째 →</th><th>2</th><th>4</th><th>6</th></tr></thead>
+<tbody>
+<tr><td><strong>2</strong></td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td><strong>4</strong></td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td><strong>6</strong></td><td>4</td><td>5</td><td>6</td></tr>
+</tbody></table></div>
+<ol start="3">
+<li><strong>표본평균들의 평균</strong>: (2+3+4+3+4+5+4+5+6) ÷ 9 = 36 ÷ 9 = <strong>4</strong> — 모평균과 똑같죠? 이게 <strong>μ_x̄ = μ</strong>, "여러 번 뽑으면 중심은 진짜 평균으로 모인다"예요.</li>
+<li><strong>표본평균들의 분산</strong>: 각 x̄가 4에서 떨어진 거리를 제곱해 더하면 4 + 1 + 0 + 1 + 0 + 1 + 0 + 1 + 4 = <strong>12</strong>, 이를 9로 나눠 <strong>12 ÷ 9 = 4/3</strong>. 공식으로도 σ² ÷ n = (8/3) ÷ 2 = <strong>4/3</strong> — 정확히 같아요.</li>
+<li><strong>표준오차</strong>: 아직 <strong>분산(제곱) 상태</strong>라 여기에 루트를 씌워요. SE = √(4/3) ≈ <strong>1.15</strong>. (n = 1이면 SE = σ = √(8/3) ≈ 1.63이니까, 2알씩 담자 오차가 1.63에서 1.15로 줄었어요.)</li>
+</ol>
+<p><strong>시험 포인트:</strong> "표본평균들의 <strong>분산</strong>은?" 하고 물으면 <strong>4/3</strong>, "표본평균들의 <strong>표준오차</strong>는?" 하고 물으면 <strong>√(4/3)</strong>예요. <strong>루트를 씌웠나 안 씌웠나</strong>가 답을 가르고, 분모는 n이 아니라 <strong>√n</strong>이라는 것도 같이 기억해 두세요.</p>
+</div>
 <h2 id="c6b">원리: 중심극한정리 — 이 과목의 심장</h2>
 <p>모집단이 찌그러져 있든, 한쪽으로 쏠려 있든 상관없어요. <strong>표본 크기 n이 충분히 크면</strong> 표본평균의 분포는 <strong>정규분포에 가까워져요</strong>. 이게 <strong>중심극한정리</strong>(CLT, Central Limit Theorem)예요. 왜 중요할까요? 세상 모든 모집단이 정규분포일 리 없는데, 이 정리 덕분에 <strong>모집단 모양을 몰라도</strong> 평균에 관한 추정·검정을 할 수 있어요. 2024년 기말에서 "정규분포하지 않는 모집단의 표본평균 차이 분포 → 정규분포"로 나온 문제가 바로 이거예요.</p>
 <div class="kbox why"><span class="kt">왜 종 모양이 되나 (직관)</span>
