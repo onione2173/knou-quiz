@@ -759,6 +759,83 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 <p>그런데 사과 무게(평균 300g, σ 20g)와 당도(평균 15, σ 1.5)는 단위가 달라서 비교가 안 돼요. 이때 <strong>표준화</strong>를 해요. <strong>Z = (X − μ) ÷ σ</strong>. "내 값이 평균에서 표준편차 몇 개만큼 떨어졌나"로 바꾸는 거예요. 320g이면 Z = (320−300)÷20 = <strong>1</strong>, 즉 평균보다 1σ 위예요. 이러면 키 180cm와 몸무게 80kg도 같은 자로 비교할 수 있어요.</p>
 <div class="kbox mem"><span class="kt">암기 팁</span><p><strong>Z는 '거리 ÷ 눈금'</strong>이에요. 평균에서 얼마나 멀리(분자) 있는지를, 그 집단의 눈금 크기(σ)로 나눠요. 그래서 Z는 단위가 없어요.</p></div>
 
+<h2 id="c5c">이항분포 — (p + q)의 n승은 왜 확률표가 되나</h2>
+<p>곡물 4개를 검사해서 <strong>감염됐다(성공) / 아니다(실패)</strong>만 본다고 해요. 감염률 p = 0.4, 안 감염될 확률 q = 0.6이에요. p + q = 1이니까 <strong>(p + q)를 네 번 곱한 (p + q)⁴도 1</strong>이에요. 그런데 이걸 풀어 헤치면 항이 하나가 아니라 <strong>다섯 개</strong>로 갈라져요.</p>
+<div class="kbox why"><span class="kt">전개하면</span>
+<p><strong>(p + q)⁴ = p⁴ + 4p³q + 6p²q² + 4pq³ + q⁴</strong></p>
+<p>항이 n + 1개(4 + 1 = 5개)로 갈라지고, <strong>하나하나가 결과 하나의 확률</strong>이에요. 다 더하면 다시 1이 돼요. 확률이 모자라지도 넘치지도 않는다는 뜻이에요.</p></div>
+<p>앞에 붙은 숫자 <strong>1, 4, 6, 4, 1</strong>이 핵심이에요. 이건 <strong>'4번 중 k번 성공하는 경우의 수'</strong>, 즉 4C0 ~ 4C4예요. 그리고 1 + 4 + 6 + 4 + 1 = <strong>16 = 2⁴</strong>이에요.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>감염된 개수 k</th><th>경우의 수(계수)</th><th>무더기 이름</th></tr></thead>
+<tbody>
+<tr><td>4개</td><td><strong>1</strong> = 4C4</td><td>네 개 다 감염</td></tr>
+<tr><td>3개</td><td><strong>4</strong> = 4C3</td><td>한 개만 안 감염</td></tr>
+<tr><td>2개</td><td><strong>6</strong> = 4C2</td><td>두 개씩 갈린 경우</td></tr>
+<tr><td>1개</td><td><strong>4</strong> = 4C1</td><td>한 개만 감염</td></tr>
+<tr><td>0개</td><td><strong>1</strong> = 4C0</td><td>네 개 다 안 감염</td></tr>
+<tr><td><strong>합계</strong></td><td><strong>16 = 2⁴</strong></td><td>모든 갈래</td></tr>
+</tbody></table></div>
+<p>왜 16갈래일까요? <strong>한 번의 시행이 성공/실패 두 갈래</strong>니까, 4번이면 갈래가 2 × 2 × 2 × 2 = <strong>16가지</strong>예요. 감염 4개면 그 16가지를 결과별로 <strong>다섯 무더기</strong>로 묶는 거예요 — 4개짜리 1무더기, 3개짜리 4무더기, 2개짜리 6무더기, 1개짜리 4무더기, 0개짜리 1무더기.</p>
+<p>그래서 <strong>무더기 크기(계수) × p의 k승 × q의 (n−k)승</strong>이 그 결과의 확률이 돼요. 계수는 '몇 갈래나 있나', p의 k승은 '성공한 k번이 각각 그 확률일 확률', q의 (n−k)승은 '나머지가 다 실패할 확률'이에요.</p>
+<p>p = 0.5라면 16갈래가 모두 1/16로 <strong>똑같은 무게</strong>라 좌우대칭이 돼요. 그런데 p가 0.4나 0.8처럼 <strong>한쪽으로 치우치면 갈래마다 무게가 달라져서</strong> 분포가 그쪽으로 기울어요. p = 0.4면 1개·2개 쪽이 두꺼워지고, p = 0.8이면 3개·4개 쪽이 두꺼워져요.</p>
+<div class="kbox warn"><span class="kt">⚠ 교재 슬라이드 오식 주의</span>
+<p>첫 항이 <strong>0.4²</strong>처럼 인쇄돼 보이지만, 실제로는 <strong>0.4⁴</strong>이 맞아요(네 개가 다 감염될 확률이니까요). 0.4⁴ + 15.36 + 34.56 + 34.56 + 12.96 = <strong>100%</strong>로 검산하면 딱 맞아요. 0.4²로 계산하면 합이 100%가 안 돼요.</p></div>
+
+<h2 id="c5d">P(X = k) 읽는 법 — nCk × p의 k승 × q의 (n−k)승</h2>
+<div class="kbox why"><span class="kt">식</span><p><strong>P(X = k) = nCk × p의 k승 × q의 (n−k)승</strong></p></div>
+<ul>
+<li><strong>n</strong> = 총 시행 횟수(= 개체 수). 곡물이면 4개.</li>
+<li><strong>k</strong> = 성공 횟수(= 감염된 개수).</li>
+<li><strong>p</strong> = 한 번에 성공할 확률, <strong>q</strong> = 1 − p(한 번에 실패할 확률).</li>
+<li><strong>p의 k승</strong> = 성공확률을 k번 곱한 것. 시행이 독립이라 그냥 곱해요. <strong>q의 (n−k)승</strong> = 나머지 횟수가 전부 실패할 확률. <strong>두 지수를 더하면 k + (n−k) = n</strong>, 즉 시행 횟수와 똑같아요.</li>
+</ul>
+<p>헷갈리기 쉬운데, <strong>P(X = k)의 대문자 P는 '확률(Probability)' 표시</strong>이고, <strong>소문자 p는 '성공확률'</strong>이에요. 이름만 같고 <strong>완전히 다른 기호</strong>예요. "X가 k라는 값을 가질 확률"을 P로 쓴 것뿐이에요.</p>
+<p><strong>nCk</strong>는 "n번 중 k번을 고르는 경우의 수"이고 <strong>n! ÷ (k! × (n−k)!)</strong>로 계산해요. 자주 나오는 값은 외워 두면 시간이 줄어요.</p>
+<div class="kbox mem"><span class="kt">10Ck 자주 쓰는 값</span>
+<p><strong>10C0 = 1 · 10C1 = 10 · 10C2 = 45 · 10C3 = 120 · 10C4 = 210 · 10C5 = 252</strong></p>
+<p>씨앗 10알처럼 n = 10인 문제가 많으니 이 줄만 기억해 두세요.</p></div>
+<p>곡물 4개 · 감염률 40% 예를 통째로 계산하면 이래요. <strong>가장 흔한 값은 2개</strong>예요.</p>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>결과</th><th>계산</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>4개 다 감염</td><td>0.4⁴</td><td><strong>2.56%</strong></td></tr>
+<tr><td>3개 감염</td><td>4 × (0.4)³ × (0.6)</td><td><strong>15.36%</strong></td></tr>
+<tr><td>2개 감염</td><td>6 × (0.4)² × (0.6)²</td><td><strong>34.56%</strong></td></tr>
+<tr><td>1개 감염</td><td>4 × (0.4) × (0.6)³</td><td><strong>34.56%</strong></td></tr>
+<tr><td>0개 감염</td><td>0.6⁴</td><td><strong>12.96%</strong></td></tr>
+</tbody></table></div>
+
+<h2 id="c5e">평균·분산·표준편차 — 숫자로 한 번</h2>
+<p>이항분포는 <strong>평균 nP, 분산 nP(1−P)</strong>예요. 공식만 외우면 시험에서 숫자를 못 넣으니, 두 번만 대입해 봐요.</p>
+<ul>
+<li><strong>n = 4, p = 0.4, q = 0.6</strong> → 평균 4 × 0.4 = <strong>1.6개</strong>, 분산 4 × 0.4 × 0.6 = <strong>0.96</strong>, 표준편차 √0.96 = <strong>0.98</strong>. (검산: 0.98 × 0.98 = 0.9604)</li>
+<li><strong>n = 10, p = 0.8</strong> → 평균 10 × 0.8 = <strong>8개</strong>, 분산 10 × 0.8 × 0.2 = <strong>1.6</strong>, 표준편차 √1.6 = <strong>약 1.26</strong>.</li>
+</ul>
+<p>p = 0.8처럼 확률이 높으면 평균은 8개로 커지지만 <strong>분산은 작아져요</strong>. 그래서 분포가 8개 쪽으로 볼록하게 몰리고, p = 0.4일 때처럼 옆으로 퍼지지 않아요.</p>
+<div class="kbox warn"><span class="kt">⚠ 시험 함정</span>
+<p>문제가 <strong>'분산'</strong>을 물으면 <strong>nP(1−P)</strong>, <strong>'평균'</strong>을 물으면 <strong>nP</strong>예요. 선지에 이 둘이 <strong>나란히</strong> 깔려 나오니, 문제 끝의 한 단어를 꼭 확인하세요.</p></div>
+
+<h2 id="c5f">포아송 확률식 — 드문 일은 e로 센다</h2>
+<div class="kbox why"><span class="kt">식</span><p><strong>P(X = x) = e의 −m승 × m의 x승 ÷ x!</strong></p></div>
+<ul>
+<li><strong>m</strong> = 단위(시간·면적)당 <strong>평균</strong> 발생 횟수</li>
+<li><strong>x</strong> = 실제로 일어난 횟수</li>
+<li><strong>e</strong> ≈ 2.718 (자연로그의 밑, 그냥 숫자라고 생각하세요)</li>
+<li><strong>x!</strong> = x 팩토리얼. 0! = 1이라 x = 0이면 나누는 값이 1이에요.</li>
+</ul>
+<p>1㎡에 해충이 <strong>평균 3마리(m = 3)</strong>인 밭에서, 오늘 몇 마리가 나올 확률인지 계산해 봐요. e의 −3승 = 0.0498이 기준값이에요.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>실제 마리 수 x</th><th>계산</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>0마리</td><td>e의 −3승 = 0.0498</td><td><strong>약 5%</strong></td></tr>
+<tr><td>1마리</td><td>3 × 0.0498</td><td><strong>14.9%</strong></td></tr>
+<tr><td>2마리</td><td>9 ÷ 2 × 0.0498</td><td><strong>22.4%</strong></td></tr>
+</tbody></table></div>
+<p>x = 3도 27 ÷ 6 × 0.0498 = 22.4%로 x = 2와 똑같아요. 평균이 3마리일 때 <strong>2마리와 3마리가 가장 흔한 값</strong>이에요.</p>
+<p>포아송은 <strong>평균과 분산이 모두 m으로 같고</strong>, 표준편차만 √m이에요. m = 3이면 표준편차 √3 = 약 1.73. 이 "평균 = 분산"이 선지로 자주 나와요.</p>
+<div class="kbox mem"><span class="kt">이항 vs 포아송, 한 줄로</span>
+<p><strong>이항</strong>은 시행 횟수가 <strong>정해져</strong> 있고(10알 중 몇 알), <strong>포아송</strong>은 횟수는 모르고 <strong>단위당 평균만</strong> 알아요(1㎡에 평균 3마리). 그래서 포아송 확률식에는 n도 p도 없고 <strong>e, m, x!</strong> 세 글자만 있어요. 기출에서는 이 식을 계산시키기보다 <strong>"이 상황은 무슨 분포인가"</strong>로 나와요.</p></div>
+
 <div class="qz" data-a="2">
 <div class="qzh"><span class="qtag">예시 12</span> 5강 · 포아송</div>
 <div class="qzt">단위 시간·공간에서 드물게 발생하는 사건의 횟수를 나타내는 확률분포는?</div>
