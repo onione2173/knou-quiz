@@ -980,6 +980,39 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 <p>모집단이 찌그러져 있든, 한쪽으로 쏠려 있든 상관없어요. <strong>표본 크기 n이 충분히 크면</strong> 표본평균의 분포는 <strong>정규분포에 가까워져요</strong>. 이게 <strong>중심극한정리</strong>(CLT, Central Limit Theorem)예요. 왜 중요할까요? 세상 모든 모집단이 정규분포일 리 없는데, 이 정리 덕분에 <strong>모집단 모양을 몰라도</strong> 평균에 관한 추정·검정을 할 수 있어요. 2024년 기말에서 "정규분포하지 않는 모집단의 표본평균 차이 분포 → 정규분포"로 나온 문제가 바로 이거예요.</p>
 <div class="kbox why"><span class="kt">왜 종 모양이 되나 (직관)</span>
 <p>주사위 하나는 1~6이 평평하게 나와요. 그런데 주사위 <strong>세 개를 던져 합</strong>을 구하면 10~11이 가장 자주 나오고 3이나 18은 드물어요. <strong>여러 값을 합치거나 평균 내면, 극단값이 나오려면 모든 값이 극단이어야 해서</strong> 확률이 뚝 떨어져요. 그래서 가운데가 두꺼운 종 모양이 돼요. 표본평균도 똑같아요.</p></div>
+
+<h2 id="c6b2">원리: 표본평균의 표준화 — 5강 Z값의 바구니 버전</h2>
+<p>5강에서 사과 <strong>한 알</strong>이 평균에서 얼마나 떨어졌는지 잴 때 <strong>Z = (x − μ) ÷ σ</strong>를 썼어요. <strong>표준편차</strong>로 나눠서 "평균에서 표준편차 몇 개만큼 떨어졌나"로 바꾼 거예요. 6강에서는 재는 대상이 사과 한 알이 아니라 <strong>바구니 평균 x̄</strong>예요. 그래서 나누는 자도 <strong>표준편차 σ가 아니라 표준오차 σ_x̄ = σ ÷ √n</strong>으로 바뀌어요.</p>
+<div class="tblwrap"><table>
+<colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup>
+<thead><tr><th>구분</th><th>재는 대상</th><th>Z값</th></tr></thead>
+<tbody>
+<tr><td><strong>5강</strong></td><td>사과 <strong>한 알</strong> (개별 값 x)</td><td><strong>Z = (x − μ) ÷ σ</strong> — <strong>표준편차</strong>로 나눔</td></tr>
+<tr><td><strong>6강</strong></td><td><strong>바구니 평균</strong> x̄ (표본평균)</td><td><strong>Z = (x̄ − μ) ÷ σ_x̄ = (x̄ − μ) ÷ (σ ÷ √n)</strong> — <strong>표준오차</strong>로 나눔</td></tr>
+</tbody></table></div>
+<div class="kbox mem"><span class="kt">둘은 역할이 똑같다 — '발자국 크기(눈금)'</span>
+<p>Z는 값이 아니라 <strong>눈금</strong>이에요. "평균에서 2만큼 떨어졌다"는 말은 아무 뜻이 없고, <strong>"표준편차 2개만큼"</strong>이라야 뜻이 통하죠. 그래서 <strong>무엇으로 나누느냐</strong>가 그 눈금 하나의 크기를 정해요. 사과 한 알은 <strong>σ(한 알이 들쭉날쭉한 정도)</strong>를 발자국으로 쓰고, 바구니 평균은 <strong>σ_x̄(평균이 흔들리는 정도)</strong>를 발자국으로 써요. 재는 자만 바뀌고 <strong>의미는 그대로</strong> — "내 값이 중심에서 눈금 몇 개만큼 떨어졌나"예요.</p></div>
+<div class="kbox why"><span class="kt">번분수라 무섭게 생겼지만, 딱 3단계</span>
+<p>분모가 <strong>(σ ÷ √n)</strong>처럼 괄호 안에서 한 번 더 나뉘어 있으면 <strong>번분수</strong>라서 눈이 먼저 돌아가요. 그런데 실제로는 <strong>순서대로 세 번</strong>만 하면 끝나요.</p>
+<ol class="steps">
+<li><strong>① 차이 구하기 — x̄ − μ.</strong> 내 표본평균이 모평균에서 얼마나 떨어졌나.</li>
+<li><strong>② 표준오차 구하기 — σ ÷ √n.</strong> 발자국 하나의 크기. (여기서 n이 아니라 <strong>√n</strong>으로 나누는 게 함정)</li>
+<li><strong>③ 둘을 나누기 — ① ÷ ②.</strong> 차이를 발자국으로 나누면 Z가 나와요.</li>
+</ol>
+<p><strong>한 줄 암기:</strong> <strong>차이 → 눈금 → 나누기.</strong> ②를 먼저 구해 두면 ③은 나눗셈 한 번이에요.</p></div>
+<div class="kbox mem"><span class="kt">숫자로 한 번 (예 6-1) — μ = 68.2, σ = 2.5, n = 100, x̄ = 68.9</span>
+<div class="tblwrap"><table>
+<colgroup><col style="width:42%"><col style="width:36%"><col style="width:22%"></colgroup>
+<thead><tr><th>단계</th><th>계산</th><th>값</th></tr></thead>
+<tbody>
+<tr><td>① 차이 x̄ − μ</td><td>68.9 − 68.2</td><td><strong>0.7</strong></td></tr>
+<tr><td>② 표준오차 σ ÷ √n</td><td>2.5 ÷ √100 = 2.5 ÷ 10</td><td><strong>0.25</strong></td></tr>
+<tr><td>③ Z = ① ÷ ②</td><td>0.7 ÷ 0.25</td><td><strong>2.80</strong></td></tr>
+</tbody></table></div>
+<p><strong>읽는 법:</strong> 표본평균 68.9는 모평균보다 <strong>표준오차 2.80개 위</strong>라는 뜻이에요. 확률까지 물으면 이 Z = 2.80을 정규분포표에서 찾아요 — 표의 0.9974는 "2.80 이하일 확률"이니까, "2.80 이상일 확률"을 물으면 1 − 0.9974 = <strong>0.0026</strong>이에요.</p></div>
+<div class="kbox warn"><span class="kt">단골 함정 — 그 σ로 나누면 5강 습관이에요</span>
+<p>표본평균을 표준화할 때 <strong>(x̄ − μ) ÷ σ</strong>로 계산하면 완전히 다른 값이 나와요. <strong>개별 값 하나</strong>를 표준화할 때나 σ로 나누는 거고, <strong>표본평균</strong>은 반드시 <strong>σ ÷ √n(표준오차)</strong>으로 나눠요. 시험 선지에 두 값이 나란히 놓이는 게 바로 이 함정이에요.</p></div>
+
 <h2 id="c6c">원리: T·χ²·F — 언제 무엇을 쓰나</h2>
 <div class="tblwrap"><table class="wide">
 <thead><tr><th>분포</th><th>무엇을 볼 때</th><th>자유도</th><th>모양</th></tr></thead>
@@ -1014,6 +1047,19 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 </div>
 <div class="qzw" hidden>'평균이 흩어진 정도' — 개별 값이 아니에요.</div>
 <div class="qze"><b>정답 ①</b> 표준오차 SE = σ/√n으로, <strong>표본평균들의 흩어짐</strong>이에요. 표준편차는 개별 관측값의 흩어짐이라 서로 달라요.</div>
+</div>
+
+<div class="qz" data-a="3">
+<div class="qzh"><span class="qtag">예시 17-2</span> 6강 · 표본평균의 표준화</div>
+<div class="qzt">어떤 품종의 쌀알 무게는 평균 20g, 표준편차 4g이다. 여기서 표본 크기 n = 16개를 뽑았을 때, 표본평균이 22g 이상일 확률을 구하기 위한 Z값은 얼마인가?</div>
+<div class="qzo">
+<button class="qzb" data-o="1">① 0.5</button>
+<button class="qzb" data-o="2">② 1.0</button>
+<button class="qzb" data-o="3">③ 2.0</button>
+<button class="qzb" data-o="4">④ 4.0</button>
+</div>
+<div class="qzw" hidden>'차이 → 눈금 → 나누기'. 눈금은 σ가 아니라 σ ÷ √n이에요.</div>
+<div class="qze"><b>정답 ③</b> 3단계로 나누면 쉬워요! ① 차이 = 22 − 20 = <strong>2</strong>. ② 표준오차 = 4 ÷ √16 = 4 ÷ 4 = <strong>1</strong>. ③ Z = 2 ÷ 1 = <strong>2.0</strong>.<br>오답도 검산해 보면 이유가 보여요 — ① 0.5는 차이 2를 표준오차(1)가 아니라 <strong>표준편차 4로 그대로 나눈 값</strong>(2 ÷ 4)이에요. 개별 값 하나를 표준화하던 5강 습관이에요. ② 1.0은 <strong>표준오차까지만 구하고</strong>(4 ÷ 4 = 1) 마지막 나누기를 잊은 값이에요. ④ 4.0은 분자에 차이 2 대신 <strong>표준편차 4를 넣고</strong> 1로 나눈 값(4 ÷ 1)이에요. 그래서 Z = 2.0, "평균보다 표준오차 2개 위"라는 뜻이에요.</div>
 </div>
 
 <div class="qz" data-a="3">
