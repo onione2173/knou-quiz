@@ -153,6 +153,12 @@ select{
   box-shadow:0 8px 22px rgba(184,80,58,.26);
 }
 [data-theme="dark"] .storybanner.life{background:linear-gradient(135deg,#9c4530,#57200f);}
+/* 생물통계학 기출 전용 페이지 배너(청록) */
+.storybanner.past{
+  background:linear-gradient(135deg,#0f766e,#0a4a45);
+  box-shadow:0 8px 22px rgba(15,118,110,.28);
+}
+[data-theme="dark"] .storybanner.past{background:linear-gradient(135deg,#127f76,#08312e);}
 .storybanners-head{
   margin:20px 0 0; font-size:12.5px; font-weight:800; letter-spacing:.02em;
   color:var(--accent-2);
@@ -1022,6 +1028,13 @@ function renderHome(){
       '<span class="sic">📊</span>' +
       '<span class="stx"><b>생물통계학 정리 (예시문제 58개)</b>' +
       '<small>15강 스토리 + 자유도·분산분석표 도해 + 기호 직관 + 치트시트 · 누르면 바로 채점</small></span>' +
+      '<span class="sgo">열기 ›</span>' +
+    '</a>' +
+
+    '<a class="storybanner past" href="./stat-past.html">' +
+      '<span class="sic">📘</span>' +
+      '<span class="stx"><b>생물통계학 기출 (2015~2019, 175문항)</b>' +
+      '<small>기말 5회차 원문 그대로 + 분산분석표 묶음은 번호 순서 고정 + 누르면 바로 채점·해설</small></span>' +
       '<span class="sgo">열기 ›</span>' +
     '</a>' +
 
