@@ -85,12 +85,13 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .ybar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .2s;}
 .yfoot{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--muted); padding-top:4px;}
 .nums{display:flex; flex-wrap:wrap; gap:5px; margin:10px 0 4px;}
-.nums button{width:30px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--card);
-  font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; padding:0;}
-.nums button.r{background:var(--right-bg); border-color:var(--right-line); color:var(--right);}
-.nums button.w{background:var(--wrong-bg); border-color:var(--wrong-line); color:var(--wrong);}
-.nums button.in-set{border-style:dashed;}
-.nums button:active{transform:scale(.94);}
+.nums a{display:flex; align-items:center; justify-content:center;
+  width:30px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--card);
+  font-size:11.5px; font-weight:700; color:var(--muted); text-decoration:none;}
+.nums a.r{background:var(--right-bg); border-color:var(--right-line); color:var(--right);}
+.nums a.w{background:var(--wrong-bg); border-color:var(--wrong-line); color:var(--wrong);}
+.nums a.in-set{border-style:dashed;}
+.nums a:active{transform:scale(.94);}
 .btn-reset{border:1px solid var(--line); background:var(--card); border-radius:9px; padding:5px 10px;
   font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer;}
 .btn-reset:active{background:var(--accent-weak);}
@@ -324,7 +325,7 @@ function panelRender(){
   h += '<div class="nums">' + qs.map(function(q){
     var c = store[q.key], cls = c ? (q.ans.indexOf(c) >= 0 ? 'r' : 'w') : '';
     if(q.set) cls += ' in-set';
-    return '<button class="' + cls + '" data-jump="' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</button>';
+    return '<a class="' + cls + '" href="#q-' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</a>';
   }).join('') + '</div>';
 
   y.blocks.forEach(function(b){
@@ -371,12 +372,6 @@ document.addEventListener('click', function(e){
     DATA.filter(function(d){ return d.year === y; })[0] && questionsOf(DATA.filter(function(d){ return d.year === y; })[0])
       .forEach(function(q){ delete store[q.key]; });
     save(); panelRender(); window.scrollTo({top:0, behavior:'auto'}); return;
-  }
-  var j = e.target.closest('[data-jump]');
-  if(j){
-    var el = document.getElementById('q-' + j.getAttribute('data-jump'));
-    if(el) el.scrollIntoView({block:'start', behavior:'auto'});
-    return;
   }
   var tab = e.target.closest('[data-y]');
   if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo({top:0, behavior:'auto'}); }
