@@ -239,18 +239,36 @@ Object.keys(store).forEach(function(k){
   if(!q || typeof store[k] !== 'number' || store[k] < 1 || store[k] > 4) delete store[k];
 });
 
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-/* 데이터 안의 <b>, <u>, <sub> 같은 표기만 허용 (직접 작성한 정적 데이터) */
-function rich(s){ return String(s); }
+function rich(s){ return String(s); }   /* 정적 데이터라 <b>·<u>·<sub>만 그대로 씀 */
+
+function countsOf(y){
+  var qs = questionsOf(y), right = 0, wrong = 0;
+  qs.forEach(function(q){
+    var c = store[q.key];
+    if(!c) return;
+    if(q.ans.indexOf(c) >= 0) right++; else wrong++;
+  });
+  return {total: qs.length, right: right, wrong: wrong, done: right + wrong};
+}
 
 function tabsRender(){
   var box = document.querySelector('#tabs .wrap');
   box.innerHTML = DATA.map(function(y){
-    var qs = questionsOf(y);
-    var done = qs.filter(function(q){ return store[q.key]; }).length;
+    var c = countsOf(y);
     return '<button class="tab" role="tab" data-y="' + y.year + '" aria-selected="' + (y.year === cur) + '">' +
-      y.year + '<small>' + done + '/' + qs.length + ' 풂</small></button>';
+      y.year + '<small>' + c.done + '/' + c.total + ' 풂</small></button>';
   }).join('');
+}
+function tabsUpdate(){
+  var box = document.querySelector('#tabs .wrap');
+  if(!box) return;
+  Array.prototype.forEach.call(box.querySelectorAll('[data-y]'), function(b){
+    var y = DATA.filter(function(d){ return d.year === parseInt(b.getAttribute('data-y'), 10); })[0];
+    if(!y) return;
+    var c = countsOf(y);
+    b.setAttribute('aria-selected', String(y.year === cur));
+    b.querySelector('small').textContent = c.done + '/' + c.total + ' 풂';
+  });
 }
 
 function histSVG(){
@@ -306,30 +324,26 @@ function qHTML(q){
   return h + '</div>';
 }
 
+/* 화면 전체 그리기 (회차 전환·처음부터) */
 function panelRender(){
   var y = DATA.filter(function(d){ return d.year === cur; })[0];
   var qs = questionsOf(y);
-  var right = qs.filter(function(q){ var c = store[q.key]; return c && q.ans.indexOf(c) >= 0; }).length;
-  var wrong = qs.filter(function(q){ var c = store[q.key]; return c && q.ans.indexOf(c) < 0; }).length;
-  var done = right + wrong;
 
   var h = '<div class="ymeta"><h2>' + y.label + ' 기말</h2><div class="row">' +
     '<span class="pill">35문항</span>' +
     '<span class="pill">출제위원 ' + y.setter + '</span>' +
-    (done ? '<span class="pill ok">정답 ' + right + '</span>' + (wrong ? '<span class="pill bad">오답 ' + wrong + '</span>' : '') : '') +
+    '<span class="pill ok" id="p-right" hidden>정답 0</span>' +
+    '<span class="pill bad" id="p-wrong" hidden>오답 0</span>' +
     '</div></div>' +
-    '<div class="ybar"><i style="width:' + Math.round(done / qs.length * 100) + '%"></i></div>' +
-    '<div class="yfoot"><span>푼 문항 <b>' + done + '</b> / ' + qs.length + ' · 정답률 ' + (done ? Math.round(right / done * 100) : 0) + '%</span>' +
-    '<button class="btn-reset" data-reset="' + y.year + '">이 회차 처음부터</button></div>';
-
-  h += '<div class="nums">' + qs.map(function(q){
-    var c = store[q.key], cls = c ? (q.ans.indexOf(c) >= 0 ? 'r' : 'w') : '';
-    if(q.set) cls += ' in-set';
-    return '<a class="' + cls + '" href="#q-' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</a>';
-  }).join('') + '</div>';
+    '<div class="ybar"><i id="ybar-i" style="width:0%"></i></div>' +
+    '<div class="yfoot"><span id="yfoot-t">푼 문항 <b>0</b> / ' + qs.length + ' · 정답률 0%</span>' +
+    '<button class="btn-reset" data-reset="' + y.year + '">이 회차 처음부터</button></div>' +
+    '<div class="nums">' + qs.map(function(q){
+      return '<a class="" id="n-' + q.key + '" href="#q-' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</a>';
+    }).join('') + '</div>';
 
   y.blocks.forEach(function(b){
-    if(b.kind === 'q'){ h += qHTML({key:y.year + '-' + b.n, n:b.n, q:b.q, opts:b.opts, ans:b.ans, ex:b.ex, fig:b.fig, set:null}); return; }
+    if(b.kind === 'q'){ h += qHTML(QMAP[y.year + '-' + b.n]); return; }
     h += '<section class="set"><div class="seth"><span class="sbadge">묶음</span><b>' + (b.caption || '자료') + '</b>' +
       '<span class="slock">' + b.n_start + '~' + b.n_end + '번 · 순서 고정</span></div>' +
       '<p class="sintro">' + rich(b.intro) + '</p>';
@@ -341,33 +355,62 @@ function panelRender(){
         '</tbody></table>' + (t.foot ? '<div class="tfoot">' + t.foot + '</div>' : '') + '</div>';
     }
     h += '<div class="qlist">';
-    b.qs.forEach(function(q){ h += qHTML({key:y.year + '-' + q.n, n:q.n, q:q.q, opts:q.opts, ans:q.ans, ex:q.ex, fig:q.fig, set:b}); });
+    b.qs.forEach(function(q){ h += qHTML(QMAP[y.year + '-' + q.n]); });
     h += '</div></section>';
   });
 
   document.getElementById('panel').innerHTML = h;
-  var all = DATA.reduce(function(a, d){ return a.concat(questionsOf(d)); }, []);
-  var allDone = all.filter(function(q){ return store[q.key]; }).length;
-  document.getElementById('prog').style.width = Math.round(allDone / all.length * 100) + '%';
+  metaUpdate();
   tabsRender();
 }
 
-/* 다시 그려도 보던 자리를 유지한다 (innerHTML 교체 순간 스크롤이 0으로 튀는 것 방지) */
-function rerenderAt(key){
-  var before = document.getElementById('q-' + key);
-  var prevTop = before ? before.getBoundingClientRect().top : null;
-  panelRender();
-  var after = document.getElementById('q-' + key);
-  if(after && prevTop !== null){
-    window.scrollTo(0, Math.max(0, window.scrollY + after.getBoundingClientRect().top - prevTop));
-  }
+/* 숫자·막대·번호 목록만 갱신 (스크롤·화면을 건드리지 않음) */
+function metaUpdate(){
+  var c = countsOf(DATA.filter(function(d){ return d.year === cur; })[0]);
+  var pr = document.getElementById('p-right'), pw = document.getElementById('p-wrong');
+  if(pr){ pr.hidden = !c.right; pr.textContent = '정답 ' + c.right; }
+  if(pw){ pw.hidden = !c.wrong; pw.textContent = '오답 ' + c.wrong; }
+  var bar = document.getElementById('ybar-i');
+  if(bar) bar.style.width = Math.round(c.done / c.total * 100) + '%';
+  var ft = document.getElementById('yfoot-t');
+  if(ft) ft.innerHTML = '푼 문항 <b>' + c.done + '</b> / ' + c.total + ' · 정답률 ' + (c.done ? Math.round(c.right / c.done * 100) : 0) + '%';
+
+  var y = DATA.filter(function(d){ return d.year === cur; })[0];
+  questionsOf(y).forEach(function(q){
+    var a = document.getElementById('n-' + q.key);
+    if(!a) return;
+    var ch = store[q.key];
+    a.className = (q.set ? 'in-set ' : '') + (ch ? (q.ans.indexOf(ch) >= 0 ? 'r' : 'w') : '');
+  });
+
+  var all = 0, allDone = 0;
+  DATA.forEach(function(d){
+    var cc = countsOf(d);
+    all += cc.total; allDone += cc.done;
+  });
+  var pg = document.getElementById('prog');
+  if(pg) pg.style.width = Math.round(allDone / all * 100) + '%';
+  tabsUpdate();
 }
+
+/* 그 문항 카드만 다시 그린다 */
+function renderOne(key){
+  var el = document.getElementById('q-' + key);
+  var q = QMAP[key];
+  if(!el || !q) return;
+  var tmp = document.createElement('div');
+  tmp.innerHTML = qHTML(q);
+  el.parentNode.replaceChild(tmp.firstElementChild, el);
+}
+
 function pick(key, n){
   if(store[key]) return;
-  store[key] = n; save(); rerenderAt(key);
+  store[key] = n; save();
+  renderOne(key); metaUpdate();
 }
 function again(key){
-  delete store[key]; save(); rerenderAt(key);
+  delete store[key]; save();
+  renderOne(key); metaUpdate();
 }
 
 document.addEventListener('click', function(e){
@@ -377,13 +420,13 @@ document.addEventListener('click', function(e){
   if(a){ again(a.getAttribute('data-again')); return; }
   var r = e.target.closest('[data-reset]');
   if(r){
-    var y = parseInt(r.getAttribute('data-reset'), 10);
-    DATA.filter(function(d){ return d.year === y; })[0] && questionsOf(DATA.filter(function(d){ return d.year === y; })[0])
-      .forEach(function(q){ delete store[q.key]; });
-    save(); panelRender(); window.scrollTo({top:0, behavior:'auto'}); return;
+    var yr = parseInt(r.getAttribute('data-reset'), 10);
+    var yy = DATA.filter(function(d){ return d.year === yr; })[0];
+    if(yy) questionsOf(yy).forEach(function(q){ delete store[q.key]; });
+    save(); panelRender(); window.scrollTo(0, 0); return;
   }
   var tab = e.target.closest('[data-y]');
-  if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo({top:0, behavior:'auto'}); }
+  if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo(0, 0); }
 });
 
 /* 테마 */
@@ -402,9 +445,10 @@ themeBtn.addEventListener('click', function(){
 /* 맨 위로 */
 var top = document.getElementById('totop');
 window.addEventListener('scroll', function(){ top.hidden = window.scrollY < 600; }, {passive:true});
-top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'auto'}); });
 
 panelRender();
+
 </script>
 </body>
 </html>
