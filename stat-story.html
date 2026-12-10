@@ -1131,6 +1131,10 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 <h1 id="c8">8강. 가설검정 — "무죄추정의 원칙과 똑같다"</h1>
 <h2 id="c8a">스토리: 법정에 선 비료</h2>
 <p>"비료 A가 B보다 수확량을 늘린다"고 주장하려면, 먼저 <strong>"차이가 없다"</strong>고 세워 놓고, 증거가 충분하면 그 가정을 깨야 해요. 법정과 같아요. <strong>무죄추정</strong>이 <strong>귀무가설(H₀)</strong>이고, 검사가 증거를 대는 게 <strong>대립가설(H₁)</strong>이에요. 증거가 부족하면 "무죄"가 아니라 <strong>"유죄라고 할 수 없다"</strong>고 말해요. 이게 통계의 결론 방식이에요.</p>
+<div class="kbox why"><span class="kt">비유 ① 귀무(歸無) vs 대립 — "없던 일로" 대 "차이 있다"</span>
+<p><strong>귀무가설(H₀)</strong>의 <strong>귀무(歸無)</strong>는 <strong>"없던 일로 돌아간다"</strong>는 뜻이에요. 그래서 H₀는 언제나 <strong>"차이 0"</strong>, 곧 <strong>등호(=)</strong>가 들어간 가설이에요 — "비료 A와 B의 수확량은 <b>같다</b>". 재판의 <strong>무죄추정</strong>처럼 일단 차이가 없다고 세워 두고 시작해요.</p>
+<p><strong>대립가설(H₁)</strong>은 <strong>"차이가 있다"</strong> — 부등호(<strong>≠, &gt;, &lt;</strong>)가 들어가요. 증거를 대서 H₀를 깨는 쪽이라, <strong>연구자가 진짜 보여주고 싶은 주장</strong>이 여기 앉아요. <strong>≠</strong>는 양측검정(양쪽 꼬리), <strong>&gt;·&lt;</strong>는 단측검정(한쪽 꼬리)으로 이어져요.</p>
+</div>
 <div class="tblwrap"><table class="wide">
 <thead><tr><th>오류</th><th>내용</th><th>법정 비유</th><th>확률</th></tr></thead>
 <tbody>
@@ -1145,6 +1149,29 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 </ul>
 <p>검정통계량이 기각역에 들어가면 <strong>귀무가설을 기각</strong>(= 유의하다). 그리고 <strong>"유의하지 않다(NS)"</strong>는 "H₀가 참임이 증명됐다"가 아니라 <strong>"H₀가 틀렸다는 증거가 충분하지 않다"</strong>는 뜻이에요.</p>
 <div class="kbox mem"><span class="kt">암기 팁</span><p><strong>1종 = 억울한 사람</strong>(참인데 기각), <strong>2종 = 놓친 범인</strong>(틀렸는데 채택). α는 내가 정하는 기준(보통 0.05), β는 표본 크기와 효과 크기가 정해요.</p></div>
+
+<div class="kbox why"><span class="kt">비유 ② 수능 커트라인 — 유의수준 · 기각값 · 검정통계량</span>
+<p>셋이 헷갈릴 때는 <strong>수능</strong>을 떠올리면 돼요.</p>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>통계 용어</th><th>수능 비유</th><th>실제 예</th></tr></thead>
+<tbody>
+<tr><td><strong>유의수준(α)</strong></td><td>"상위 5% 안에 들면 통과" — 고정된 <strong>비율(넓이)</strong></td><td>α = 0.05</td></tr>
+<tr><td><strong>기각값</strong></td><td>그 5%에 해당하는 <strong>커트라인 점수</strong> — 분포·표본 수에 따라 표에서 결정</td><td>1.96, 2.77 …</td></tr>
+<tr><td><strong>검정통계량</strong></td><td><strong>내가 실험으로 계산해 온 내 점수</strong></td><td>Fs = 3.92</td></tr>
+</tbody></table></div>
+<p>그래서 마지막 판정은 딱 두 숫자 비교예요. 수능으로는 <strong>"내 점수 90점 &gt; 2등급 커트라인 89점 → 통과!"</strong>, 통계로는 <strong>"Fs = 3.92 &gt; 기각값 2.77 → H₀ 기각!"</strong> — 내 점수가 커트라인을 넘으면 통과, 못 넘으면 채택이에요.</p>
+<p><strong>맹물 비유</strong>로 판정의 원리를 잡으면 이래요. 두 밭에 <strong>아무 효과 없는 맹물</strong>을 똑같이 뿌렸다고 쳐요. 맹물이어도 햇빛·바람 때문에 수확량은 0g, +2g, −3g 정도는 흔히 흔들려요. 그런데 <strong>+50g처럼 확 벌어지는 일은 맹물이라면 5%도 안 되는 꼬리</strong>에서만 일어나요. 실제로 재 봤더니 +50g이 나왔다 → <strong>"이건 맹물일 리가 없다, 진짜 비료 효과다"</strong> → H₀ 기각. <strong>α = 0.05</strong>는 이 "맹물이라면 이 정도는 우연으로 봐주는 경계선"을 5%로 미리 정해 두는 거예요.</p>
+</div>
+
+<div class="kbox mem"><span class="kt">비유 ③ 재판 4칸 — α·β·검정력이 어디에 앉나</span>
+<div class="tblwrap"><table class="wide">
+<thead><tr><th>실제로는</th><th>H₀ 채택 (무죄)</th><th>H₀ 기각 (유죄)</th></tr></thead>
+<tbody>
+<tr><td><strong>H₀가 참</strong> (무죄인데)</td><td>옳은 판정 (1 − α)</td><td><strong>제1종 오류 α</strong> — 억울한 유죄</td></tr>
+<tr><td><strong>H₀가 거짓</strong> (진범인데)</td><td><strong>제2종 오류 β</strong> — 놓친 범인</td><td>옳은 판정 = <strong>검정력 (1 − β)</strong></td></tr>
+</tbody></table></div>
+<p>α를 더 깐깐하게(0.05 → 0.01) 잡으면 억울한 유죄는 줄지만 진범을 놓칠 β가 커져요 — <strong>시소</strong>예요. <strong>둘 다 줄이는 유일한 방법은 표본 수 n을 늘리는 것</strong>이에요.</p>
+</div>
 
 <div class="qz" data-a="3">
 <div class="qzh"><span class="qtag">예시 20</span> 8강 · 오류</div>
