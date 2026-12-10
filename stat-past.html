@@ -294,12 +294,18 @@ function histSVG(){
   return s;
 }
 
+function shortSet(b){
+  var c = b.caption || '자료';
+  var m = c.match(/자료\s*[0-9]+/);
+  return (m ? m[0] : c) + ' 묶음';
+}
+
 function qHTML(q){
   var chosen = store[q.key];
   var done = !!chosen;
   var h = '<div class="q" id="q-' + q.key + '">' +
     '<div class="qh"><span class="qn">' + q.n + '</span>' +
-    '<span class="qtag">' + (q.set ? (q.set.caption || '자료') + ' 묶음' : '기출') + '</span></div>' +
+    '<span class="qtag">' + (q.set ? shortSet(q.set) : '기출') + '</span></div>' +
     '<div class="qt">' + rich(q.q) + '</div>';
   if(q.fig === 'hist') h += '<div class="fig">' + histSVG() + '</div>';
   h += '<div class="opts">';
