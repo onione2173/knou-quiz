@@ -370,16 +370,16 @@ document.addEventListener('click', function(e){
     var y = parseInt(r.getAttribute('data-reset'), 10);
     DATA.filter(function(d){ return d.year === y; })[0] && questionsOf(DATA.filter(function(d){ return d.year === y; })[0])
       .forEach(function(q){ delete store[q.key]; });
-    save(); panelRender(); window.scrollTo({top:0, behavior:'smooth'}); return;
+    save(); panelRender(); window.scrollTo({top:0, behavior:'auto'}); return;
   }
   var j = e.target.closest('[data-jump]');
   if(j){
     var el = document.getElementById('q-' + j.getAttribute('data-jump'));
-    if(el) el.scrollIntoView({block:'start', behavior:'smooth'});
+    if(el) el.scrollIntoView({block:'start', behavior:'auto'});
     return;
   }
   var tab = e.target.closest('[data-y]');
-  if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo({top:0, behavior:'smooth'}); }
+  if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo({top:0, behavior:'auto'}); }
 });
 
 /* 테마 */
