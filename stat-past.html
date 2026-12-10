@@ -84,6 +84,13 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .ybar{height:6px; border-radius:999px; background:var(--line); margin:12px 0 4px; overflow:hidden;}
 .ybar > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .2s;}
 .yfoot{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; color:var(--muted); padding-top:4px;}
+.nums{display:flex; flex-wrap:wrap; gap:5px; margin:10px 0 4px;}
+.nums button{width:30px; height:28px; border-radius:8px; border:1px solid var(--line); background:var(--card);
+  font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer; padding:0;}
+.nums button.r{background:var(--right-bg); border-color:var(--right-line); color:var(--right);}
+.nums button.w{background:var(--wrong-bg); border-color:var(--wrong-line); color:var(--wrong);}
+.nums button.in-set{border-style:dashed;}
+.nums button:active{transform:scale(.94);}
 .btn-reset{border:1px solid var(--line); background:var(--card); border-radius:9px; padding:5px 10px;
   font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer;}
 .btn-reset:active{background:var(--accent-weak);}
@@ -175,7 +182,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 
 <main class="wrap">
   <section class="hero">
-    <div class="kick">📘 생물통계학 · 1학기 기말 기출 5회차</div>
+    <div class="kick">📘 생물통계학 · 2학기 기말 기출 5회차</div>
     <h1>기출은 원문 그대로,<br>표는 문항과 <span style="color:var(--accent-2)">한 묶음</span>으로</h1>
     <p class="sub">2019 · 2018 · 2017 · 2016 · 2015 기말 <b>175문항</b>을 회차별로 원문 번호 순서대로 담았어요.
       보기를 누르면 그 자리에서 채점되고 정답·해설이 열립니다.</p>
@@ -314,6 +321,12 @@ function panelRender(){
     '<div class="yfoot"><span>푼 문항 <b>' + done + '</b> / ' + qs.length + ' · 정답률 ' + (done ? Math.round(right / done * 100) : 0) + '%</span>' +
     '<button class="btn-reset" data-reset="' + y.year + '">이 회차 처음부터</button></div>';
 
+  h += '<div class="nums">' + qs.map(function(q){
+    var c = store[q.key], cls = c ? (q.ans.indexOf(c) >= 0 ? 'r' : 'w') : '';
+    if(q.set) cls += ' in-set';
+    return '<button class="' + cls + '" data-jump="' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</button>';
+  }).join('') + '</div>';
+
   y.blocks.forEach(function(b){
     if(b.kind === 'q'){ h += qHTML({key:y.year + '-' + b.n, n:b.n, q:b.q, opts:b.opts, ans:b.ans, ex:b.ex, fig:b.fig, set:null}); return; }
     h += '<section class="set"><div class="seth"><span class="sbadge">묶음</span><b>' + (b.caption || '자료') + '</b>' +
@@ -321,7 +334,7 @@ function panelRender(){
       '<p class="sintro">' + rich(b.intro) + '</p>';
     if(b.table){
       var t = b.table;
-      h += '<div class="tblbox"><table><caption>' + (b.caption || '') + '</caption><thead><tr>' +
+      h += '<div class="tblbox"><table><thead><tr>' +
         t.head.map(function(c){ return '<th>' + rich(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         t.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + rich(c || '') + '</td>'; }).join('') + '</tr>'; }).join('') +
         '</tbody></table>' + (t.foot ? '<div class="tfoot">' + t.foot + '</div>' : '') + '</div>';
@@ -358,6 +371,12 @@ document.addEventListener('click', function(e){
     DATA.filter(function(d){ return d.year === y; })[0] && questionsOf(DATA.filter(function(d){ return d.year === y; })[0])
       .forEach(function(q){ delete store[q.key]; });
     save(); panelRender(); window.scrollTo({top:0, behavior:'smooth'}); return;
+  }
+  var j = e.target.closest('[data-jump]');
+  if(j){
+    var el = document.getElementById('q-' + j.getAttribute('data-jump'));
+    if(el) el.scrollIntoView({block:'start', behavior:'smooth'});
+    return;
   }
   var tab = e.target.closest('[data-y]');
   if(tab){ cur = parseInt(tab.getAttribute('data-y'), 10); panelRender(); window.scrollTo({top:0, behavior:'smooth'}); }
