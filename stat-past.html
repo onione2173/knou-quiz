@@ -352,13 +352,22 @@ function panelRender(){
   tabsRender();
 }
 
+/* 다시 그려도 보던 자리를 유지한다 (innerHTML 교체 순간 스크롤이 0으로 튀는 것 방지) */
+function rerenderAt(key){
+  var before = document.getElementById('q-' + key);
+  var prevTop = before ? before.getBoundingClientRect().top : null;
+  panelRender();
+  var after = document.getElementById('q-' + key);
+  if(after && prevTop !== null){
+    window.scrollTo(0, Math.max(0, window.scrollY + after.getBoundingClientRect().top - prevTop));
+  }
+}
 function pick(key, n){
   if(store[key]) return;
-  store[key] = n; save(); panelRender();
+  store[key] = n; save(); rerenderAt(key);
 }
 function again(key){
-  delete store[key]; save(); panelRender();
-  var el = document.getElementById('q-' + key); if(el) el.scrollIntoView({block:'center'});
+  delete store[key]; save(); rerenderAt(key);
 }
 
 document.addEventListener('click', function(e){
