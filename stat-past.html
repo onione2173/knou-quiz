@@ -431,7 +431,7 @@ function panelRender(){
     '<span class="pill ok" id="p-right" hidden>정답 0</span>' +
     '<span class="pill bad" id="p-wrong" hidden>오답 0</span>' +
     '</div></div>' +
-    (showWrong ? '<div class="wmode"><b>오답만 보기</b> 이 회차에서 틀린 문항 <span id="wmode-n">' + vis.length + '</span>개만 모았어요.' +
+    (showWrong && vis.length ? '<div class="wmode"><b>오답만 보기</b> 이 회차에서 틀린 문항 <span id="wmode-n">' + vis.length + '</span>개만 모았어요.' +
       '<button class="wbtn" data-wrong-off>전체 문항 보기</button></div>' : '') +
     '<div class="ybar"><i id="ybar-i" style="width:0%"></i></div>' +
     '<div class="yfoot"><span id="yfoot-t">푼 문항 <b>0</b> / ' + qs.length + ' · 정답률 0%</span>' +
@@ -490,7 +490,9 @@ function metaUpdate(){
   var c = countsOf(DATA.filter(function(d){ return d.year === cur; })[0]);
   var pr = document.getElementById('p-right'), pw = document.getElementById('p-wrong');
   if(pr){ pr.hidden = defer || !c.right; pr.textContent = '정답 ' + c.right; }
-  if(pw){ pw.hidden = defer || !c.wrong; pw.textContent = '오답 ' + c.wrong; }
+  /* 오답만 보기 중에는 화면에 남은 카드 수로 보여 준다(다시 풀기로 하나를 빼면 숫자도 같이 줄어든다) */
+  var shownWrong = wrongOnly && !defer ? document.querySelectorAll('#panel .q').length : c.wrong;
+  if(pw){ pw.hidden = defer || !shownWrong; pw.textContent = '오답 ' + shownWrong; }
   var bar = document.getElementById('ybar-i');
   if(bar) bar.style.width = Math.round(c.done / c.total * 100) + '%';
   var ft = document.getElementById('yfoot-t');
@@ -534,7 +536,7 @@ function modeUpdate(){
     var shown = document.querySelectorAll('#panel .q').length;
     var txt = defer
       ? (c.done + '/' + c.total + ' 풀이')
-      : (wrongOnly ? ('오답 ' + shown + '문항') : (c.done ? ('정답 ' + c.right + ' · 오답 ' + c.wrong) : ''));
+      : (wrongOnly ? (shown ? ('오답 ' + shown + '문항') : '') : (c.done ? ('정답 ' + c.right + ' · 오답 ' + c.wrong) : ''));
     if(st.textContent !== txt) st.textContent = txt;
   }
   var wn = document.getElementById('wmode-n');
