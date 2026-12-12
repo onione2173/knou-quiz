@@ -82,7 +82,28 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .mode[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-weak); color:var(--accent-2);}
 .mode[aria-pressed="true"]::before{background:var(--accent);}
 .mode:active{transform:scale(.97);}
-.mstat{flex:1; min-width:0; font-size:11.5px; font-weight:700; color:var(--muted); text-align:right;
+.mode[aria-disabled="true"]{opacity:.45; cursor:default;}
+.mode[aria-disabled="true"]:active{transform:none;}
+#btn-wrong[aria-pressed="true"]{border-color:var(--wrong); background:var(--wrong-bg); color:var(--wrong);}
+#btn-wrong[aria-pressed="true"]::before{background:var(--wrong);}
+
+/* 오답만 보기 안내 */
+.wmode{margin:12px 0 0; padding:10px 13px; border:1.5px solid var(--wrong-line); border-radius:13px;
+  background:var(--wrong-bg); font-size:12.8px; font-weight:600; line-height:1.6; color:var(--text);
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.wmode b{font-size:11.5px; font-weight:800; color:var(--wrong);}
+.wmode .wbtn{margin-left:auto; border:1px solid var(--wrong-line); background:var(--card); color:var(--wrong);
+  border-radius:9px; padding:4px 9px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
+.wmode .wbtn:active{transform:scale(.96);}
+.wnote{margin:12px 0 0; padding:11px 13px; border:1.5px solid var(--accent); border-radius:13px;
+  background:var(--accent-weak); color:var(--accent-2); font-size:12.8px; font-weight:700; line-height:1.65;}
+.wnote b{color:var(--accent-2);}
+.wempty{margin:16px 0; padding:20px 15px; border:1.5px dashed var(--line); border-radius:15px;
+  background:var(--card); text-align:center;}
+.wempty b{display:block; font-size:14.5px;}
+.wempty span{display:block; margin-top:6px; font-size:12.5px; color:var(--muted); line-height:1.65;}
+.wempty .btn-reset{margin-top:13px; padding:7px 13px; font-size:12.5px; border-color:var(--accent); color:var(--accent-2);}
+.mstat{flex:1 1 0; min-width:0; font-size:11.5px; font-weight:700; color:var(--muted); text-align:right;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .grade{flex:0 0 auto; border:0; background:var(--accent); color:#fff; border-radius:999px;
   padding:7px 13px; font-size:12.5px; font-weight:800; cursor:pointer; line-height:1.2; white-space:nowrap;}
@@ -211,6 +232,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
   <div class="wrap" id="tabwrap" role="tablist" aria-label="회차 선택"></div>
   <div class="wrap modes">
     <button class="mode" id="btn-defer" data-defer aria-pressed="false" title="정답을 가린 채로 몰아서 풀기">답 나중에 보기</button>
+    <button class="mode" id="btn-wrong" data-wrong aria-pressed="false" title="이 회차에서 틀린 문항만 모아 보기">오답만 보기</button>
     <span class="mstat" id="mstat" aria-live="polite"></span>
     <button class="grade" data-grade hidden>채점하기</button>
   </div>
@@ -230,6 +252,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
       분산분석표처럼 <b>하나의 자료에 여러 문항이 딸린 묶음</b>은 표를 문항 위에 붙여 두고 번호 순서를 섞지 않았어요.
       그래서 “표를 보고 28번 → 29번 → 30번…” 하고 이어서 풀 수 있습니다. 회차 안에서도 순서는 원문 그대로예요.
       <br><b>답 나중에 보기</b>를 켜면 정답을 가린 채 몰아서 풀고, 다 풀고 나서 <b>채점하기</b>로 정답·해설을 한 번에 열어 볼 수 있어요.
+      틀린 것만 다시 보고 싶으면 옆의 <b>오답만 보기</b>를 켜세요. 그 회차에서 틀린 문항만 남고 번호 목록도 오답 번호만 보여요.
     </div>
   </section>
 
@@ -267,6 +290,13 @@ var DKEY = 'knou-stat-past-defer';
 var defer = (function(){ try { return localStorage.getItem(DKEY) === '1'; } catch(e){ return false; } })();
 function saveDefer(){ try { localStorage.setItem(DKEY, defer ? '1' : '0'); } catch(e){} }
 
+/* 오답만 보기 — 이 회차에서 이미 고른 답이 정답이 아닌 문항만 모아 본다.
+   (풀이 기록은 store 하나뿐이라 필터는 보여 주기만 하고 아무 값도 지우지 않는다) */
+var WKEY = 'knou-stat-past-wrong-only';
+var wrongOnly = (function(){ try { return localStorage.getItem(WKEY) === '1'; } catch(e){ return false; } })();
+function saveWrong(){ try { localStorage.setItem(WKEY, wrongOnly ? '1' : '0'); } catch(e){} }
+function isWrongQ(q){ var c = store[q.key]; return !!c && q.ans.indexOf(c) < 0; }
+
 /* 문항 평탄화 */
 function questionsOf(y){
   var out = [];
@@ -280,6 +310,7 @@ var QMAP = {};
 DATA.forEach(function(y){ questionsOf(y).forEach(function(q){ QMAP[q.key] = q; }); });
 
 var cur = DATA[0].year;
+if(defer && wrongOnly) wrongOnly = false;   /* 채점 전(답 나중에 보기)에는 오답을 알 수 없다 */
 
 /* 저장값 정리(데이터와 어긋난 값은 버림) */
 Object.keys(store).forEach(function(k){
@@ -388,6 +419,8 @@ function qHTML(q){
 function panelRender(){
   var y = DATA.filter(function(d){ return d.year === cur; })[0];
   var qs = questionsOf(y);
+  var showWrong = wrongOnly && !defer;          /* 오답만 보기 상태 */
+  var vis = showWrong ? qs.filter(isWrongQ) : qs;
 
   var h = '<div class="ymeta"><h2>' + y.label + (y.suffix === undefined ? ' 기말' : y.suffix) + '</h2><div class="row">' +
     '<span class="pill">' + qs.length + '문항</span>' +
@@ -396,29 +429,43 @@ function panelRender(){
     '<span class="pill ok" id="p-right" hidden>정답 0</span>' +
     '<span class="pill bad" id="p-wrong" hidden>오답 0</span>' +
     '</div></div>' +
+    (showWrong ? '<div class="wmode"><b>오답만 보기</b> 이 회차에서 틀린 문항 <span id="wmode-n">' + vis.length + '</span>개만 모았어요.' +
+      '<button class="wbtn" data-wrong-off>전체 문항 보기</button></div>' : '') +
     '<div class="ybar"><i id="ybar-i" style="width:0%"></i></div>' +
     '<div class="yfoot"><span id="yfoot-t">푼 문항 <b>0</b> / ' + qs.length + ' · 정답률 0%</span>' +
     '<button class="btn-reset" data-reset="' + y.year + '">이 회차 처음부터</button></div>' +
-    '<div class="nums">' + qs.map(function(q){
+    '<div class="nums">' + vis.map(function(q){
       return '<a class="" id="n-' + q.key + '" href="#q-' + q.key + '" aria-label="' + q.n + '번으로">' + q.n + '</a>';
     }).join('') + '</div>';
 
-  y.blocks.forEach(function(b){
-    if(b.kind === 'q'){ h += qHTML(QMAP[y.year + '-' + b.n]); return; }
-    h += '<section class="set"><div class="seth"><span class="sbadge">묶음</span><b>' + (b.caption || '자료') + '</b>' +
-      '<span class="slock">' + b.n_start + '~' + b.n_end + '번 · 순서 고정</span></div>' +
-      '<p class="sintro">' + rich(b.intro) + '</p>';
-    if(b.table){
-      var t = b.table;
-      h += '<div class="tblbox"><table><thead><tr>' +
-        t.head.map(function(c){ return '<th>' + rich(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        t.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + rich(c || '') + '</td>'; }).join('') + '</tr>'; }).join('') +
-        '</tbody></table>' + (t.foot ? '<div class="tfoot">' + t.foot + '</div>' : '') + '</div>';
-    }
-    h += '<div class="qlist">';
-    b.qs.forEach(function(q){ h += qHTML(QMAP[y.year + '-' + q.n]); });
-    h += '</div></section>';
-  });
+  if(showWrong && !vis.length){
+    h += '<div class="wempty"><b>이 회차에는 아직 오답이 없습니다.</b>' +
+      '<span>' + wEmptySub(qs) + '</span>' +
+      '<button class="btn-reset" data-wrong-off>전체 문항 보기</button></div>';
+  } else {
+    y.blocks.forEach(function(b){
+      if(b.kind === 'q'){
+        var one = QMAP[y.year + '-' + b.n];
+        if(showWrong && !(one && isWrongQ(one))) return;
+        h += qHTML(one); return;
+      }
+      var sub = b.qs.filter(function(qq){ var o = QMAP[y.year + '-' + qq.n]; return o && (!showWrong || isWrongQ(o)); });
+      if(!sub.length) return;
+      h += '<section class="set"><div class="seth"><span class="sbadge">묶음</span><b>' + (b.caption || '자료') + '</b>' +
+        '<span class="slock">' + b.n_start + '~' + b.n_end + '번 · 순서 고정</span></div>' +
+        '<p class="sintro">' + rich(b.intro) + '</p>';
+      if(b.table){
+        var t = b.table;
+        h += '<div class="tblbox"><table><thead><tr>' +
+          t.head.map(function(c){ return '<th>' + rich(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          t.rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + rich(c || '') + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table>' + (t.foot ? '<div class="tfoot">' + t.foot + '</div>' : '') + '</div>';
+      }
+      h += '<div class="qlist">';
+      sub.forEach(function(qq){ h += qHTML(QMAP[y.year + '-' + qq.n]); });
+      h += '</div></section>';
+    });
+  }
 
   h += '<div class="endbar" id="endbar" hidden><button class="grade" data-grade>채점하기</button>' +
     '<span class="etxt">고른 답을 한 번에 채점하고 해설을 열어요</span></div>';
@@ -426,6 +473,14 @@ function panelRender(){
   document.getElementById('panel').innerHTML = h;
   metaUpdate();
   tabsRender();
+}
+
+/* 오답 0개일 때의 안내 문구 */
+function wEmptySub(qs){
+  var done = qs.filter(function(q){ return !!store[q.key]; }).length;
+  if(!done) return '아직 푼 문항이 없어요. 위에서 <b>답 나중에 보기</b>를 끄고 문항을 풀면 틀린 것만 여기에 모여요.';
+  if(done === qs.length) return qs.length + '문항을 모두 풀었고 전부 맞혔어요.';
+  return qs.length + '문항 중 ' + done + '문항을 풀었고, 틀린 문항은 없어요. 남은 ' + (qs.length - done) + '문항을 풀면 여기에 모여요.';
 }
 
 /* 숫자·막대·번호 목록만 갱신 (스크롤·화면을 건드리지 않음) */
@@ -466,13 +521,22 @@ function modeUpdate(){
   var c = countsOf(y);
   var db = document.getElementById('btn-defer');
   if(db) db.setAttribute('aria-pressed', String(defer));
+  var wb = document.getElementById('btn-wrong');
+  if(wb){
+    wb.setAttribute('aria-pressed', String(wrongOnly && !defer));
+    wb.setAttribute('aria-disabled', String(defer));
+    wb.title = defer ? '답 나중에 보기 중에는 채점 전이라 오답을 알 수 없어요' : '이 회차에서 틀린 문항만 모아 보기';
+  }
   var st = document.getElementById('mstat');
   if(st){
+    var shown = document.querySelectorAll('#panel .q').length;
     var txt = defer
       ? (c.done + '/' + c.total + ' 풀이')
-      : (c.done ? ('정답 ' + c.right + ' · 오답 ' + c.wrong) : '');
+      : (wrongOnly ? ('오답 ' + shown + '문항') : (c.done ? ('정답 ' + c.right + ' · 오답 ' + c.wrong) : ''));
     if(st.textContent !== txt) st.textContent = txt;
   }
+  var wn = document.getElementById('wmode-n');
+  if(wn) wn.textContent = String(document.querySelectorAll('#panel .q').length);
   var eb = document.getElementById('endbar');
   if(eb) eb.hidden = !defer;
   Array.prototype.forEach.call(document.querySelectorAll('[data-grade]'), function(b){ b.hidden = !defer; });
@@ -544,8 +608,49 @@ function setDefer(v){
   v = !!v;
   if(defer === v) return;
   defer = v; saveDefer();
+  /* 채점 전에는 오답을 알 수 없으니 오답만 보기는 자동으로 꺼 둔다 */
+  if(defer && wrongOnly){ wrongOnly = false; saveWrong(); }
   withAnchor(panelRender);
   modeUpdate();
+}
+
+/* 오답만 보기 켜고 끄기 */
+function setWrongOnly(v){
+  v = !!v;
+  if(v && defer){
+    flashNote('답 나중에 보기 중에는 아직 채점 전이라 오답을 알 수 없어요. 아래 <b>채점하기</b>로 채점한 뒤 <b>오답만 보기</b>를 켜 주세요.');
+    return;
+  }
+  if(v === wrongOnly) return;
+  wrongOnly = v; saveWrong();
+  panelRender();
+  gotoPanelTop();
+}
+
+/* 안내 문구를 잠깐 띄운다 */
+var noteTimer = null;
+function flashNote(msg){
+  var p = document.getElementById('panel');
+  if(!p) return;
+  var old = document.getElementById('wnote');
+  if(old && old.parentNode) old.parentNode.removeChild(old);
+  var d = document.createElement('div');
+  d.id = 'wnote'; d.className = 'wnote'; d.setAttribute('role', 'status');
+  d.innerHTML = msg;
+  p.insertBefore(d, p.firstChild);
+  if(noteTimer) clearTimeout(noteTimer);
+  noteTimer = setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4200);
+  var r = d.getBoundingClientRect();
+  if(r.top < 0 || r.top > window.innerHeight - 100) d.scrollIntoView({block:'center'});
+}
+
+/* 필터를 켜고 끈 뒤 목록 첫머리로 (상단 고정박 높이만큼 비켜서) */
+function gotoPanelTop(){
+  var p = document.getElementById('panel');
+  if(!p) return;
+  var tabs = document.getElementById('tabs');
+  var off = 52 + (tabs ? tabs.offsetHeight : 0) + 6;
+  window.scrollTo(0, Math.max(0, p.offsetTop - off));
 }
 
 /* 채점하기 — 가려 둔 정답·해설을 한 번에 연다 */
@@ -559,6 +664,10 @@ function gradeAll(){
 document.addEventListener('click', function(e){
   var g = e.target.closest('[data-grade]');
   if(g){ gradeAll(); return; }
+  var woff = e.target.closest('[data-wrong-off]');
+  if(woff){ setWrongOnly(false); return; }
+  var wbtn = e.target.closest('[data-wrong]');
+  if(wbtn){ setWrongOnly(!(wrongOnly && !defer)); return; }
   var d = e.target.closest('[data-defer]');
   if(d){ setDefer(!defer); return; }
   var t = e.target.closest('[data-n]');
