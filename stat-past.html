@@ -93,7 +93,8 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .wmode{margin:12px 0 0; padding:10px 13px; border:1.5px solid var(--wrong-line); border-radius:13px;
   background:var(--wrong-bg); font-size:12.8px; font-weight:600; line-height:1.6; color:var(--text);
   display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-.wmode b{font-size:11.5px; font-weight:800; color:var(--wrong);}
+.wmode b{font-size:11.5px; font-weight:800; color:var(--wrong); white-space:nowrap;}
+.wmode .wtxt{flex:1 1 auto; min-width:0;}
 .wmode .wbtn{margin-left:auto; border:1px solid var(--wrong-line); background:var(--card); color:var(--wrong);
   border-radius:9px; padding:4px 9px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
 .wmode .wbtn:active{transform:scale(.96);}
@@ -431,7 +432,7 @@ function panelRender(){
     '<span class="pill ok" id="p-right" hidden>정답 0</span>' +
     '<span class="pill bad" id="p-wrong" hidden>오답 0</span>' +
     '</div></div>' +
-    (showWrong && vis.length ? '<div class="wmode"><b>오답만 보기</b> 이 회차에서 틀린 문항 <span id="wmode-n">' + vis.length + '</span>개만 모았어요.' +
+    (showWrong && vis.length ? '<div class="wmode"><b>오답만 보기</b><span class="wtxt">이 회차에서 틀린 문항 <span id="wmode-n">' + vis.length + '</span>개만 모았어요.</span>' +
       '<button class="wbtn" data-wrong-off>전체 문항 보기</button></div>' : '') +
     '<div class="ybar"><i id="ybar-i" style="width:0%"></i></div>' +
     '<div class="yfoot"><span id="yfoot-t">푼 문항 <b>0</b> / ' + qs.length + ' · 정답률 0%</span>' +
