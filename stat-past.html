@@ -84,6 +84,8 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .mode:active{transform:scale(.97);}
 .mode[aria-disabled="true"]{opacity:.45; cursor:default;}
 .mode[aria-disabled="true"]:active{transform:none;}
+/* 좁은 화면에서 버튼 셋이 한 줄에 차면 상태 글자는 자리를 비켜 준다 */
+@media (max-width:460px){ .modes.is-defer .mstat{display:none;} }
 #btn-wrong[aria-pressed="true"]{border-color:var(--wrong); background:var(--wrong-bg); color:var(--wrong);}
 #btn-wrong[aria-pressed="true"]::before{background:var(--wrong);}
 
@@ -537,6 +539,8 @@ function modeUpdate(){
   }
   var wn = document.getElementById('wmode-n');
   if(wn) wn.textContent = String(document.querySelectorAll('#panel .q').length);
+  var modesEl = document.querySelector('.modes');
+  if(modesEl) modesEl.classList.toggle('is-defer', defer);
   var eb = document.getElementById('endbar');
   if(eb) eb.hidden = !defer;
   Array.prototype.forEach.call(document.querySelectorAll('[data-grade]'), function(b){ b.hidden = !defer; });
