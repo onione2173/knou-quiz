@@ -73,6 +73,21 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
 .tab[aria-selected="true"] small{color:rgba(255,255,255,.85);}
 
+/* 답 나중에 보기(시험 모드) 막대 */
+.tabs .modes{display:flex; align-items:center; gap:8px; padding:0 16px 8px; overflow:visible;}
+.mode{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line);
+  background:var(--card); border-radius:999px; padding:6px 11px; font-size:12.5px; font-weight:800;
+  color:var(--muted); cursor:pointer; line-height:1.2; white-space:nowrap;}
+.mode::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--line); flex:0 0 auto;}
+.mode[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-weak); color:var(--accent-2);}
+.mode[aria-pressed="true"]::before{background:var(--accent);}
+.mode:active{transform:scale(.97);}
+.mstat{flex:1; min-width:0; font-size:11.5px; font-weight:700; color:var(--muted); text-align:right;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.grade{flex:0 0 auto; border:0; background:var(--accent); color:#fff; border-radius:999px;
+  padding:7px 13px; font-size:12.5px; font-weight:800; cursor:pointer; line-height:1.2; white-space:nowrap;}
+.grade:active{background:var(--accent-2); transform:scale(.97);}
+
 /* 회차 헤더 */
 .ymeta{padding:16px 0 2px;}
 .ymeta h2{font-size:19px;}
@@ -91,6 +106,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .nums a.r{background:var(--right-bg); border-color:var(--right-line); color:var(--right);}
 .nums a.w{background:var(--wrong-bg); border-color:var(--wrong-line); color:var(--wrong);}
 .nums a.in-set{border-style:dashed;}
+.nums a.a{background:var(--accent-weak); border-color:var(--accent); color:var(--accent-2);}
 .nums a:active{transform:scale(.94);}
 .btn-reset{border:1px solid var(--line); background:var(--card); border-radius:9px; padding:5px 10px;
   font-size:11.5px; font-weight:700; color:var(--muted); cursor:pointer;}
@@ -98,7 +114,7 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 
 /* 문항 카드 */
 .q{margin:12px 0; padding:14px 15px 13px; border:1px solid var(--line); border-radius:15px;
-  background:var(--card); box-shadow:var(--shadow); scroll-margin-top:calc(var(--hd) + 64px);}
+  background:var(--card); box-shadow:var(--shadow); scroll-margin-top:calc(var(--hd) + 104px);}
 .qh{display:flex; align-items:center; gap:7px;}
 .qn{display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:24px; padding:0 7px;
   border-radius:8px; background:var(--accent-weak); color:var(--accent-2); font-size:12.5px; font-weight:800;}
@@ -124,6 +140,9 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .op.bad .mk{color:var(--wrong);}
 .op[disabled]{cursor:default;}
 .op.dim{opacity:.55;}
+.op.picked{border-color:var(--accent); background:var(--accent-weak); font-weight:700;}
+.op.picked .mk{color:var(--accent-2);}
+.op.picked .ot::after{content:' ✓'; color:var(--accent-2); font-weight:800;}
 
 .ex{margin-top:11px; padding:11px 12px; border-radius:12px; background:var(--accent-weak);
   font-size:13.8px; line-height:1.75;}
@@ -135,6 +154,8 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
 .ex .again{margin-left:auto; border:0; background:transparent; font-size:11.5px; font-weight:700;
   color:var(--accent-2); text-decoration:underline; cursor:pointer; padding:2px 0;}
 .ex[hidden]{display:none;}
+.pickhint{margin-top:10px; font-size:12px; line-height:1.6; color:var(--muted);}
+.pickhint b{color:var(--accent-2);}
 
 /* 자료 묶음 */
 .set{margin:16px 0 8px; border:1.5px solid var(--accent); border-radius:17px; background:var(--card);
@@ -161,6 +182,13 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
   box-shadow:var(--shadow); font-size:18px; cursor:pointer;}
 .totop[hidden]{display:none;}
 
+/* 목록 끝 채점 바 */
+.endbar{display:flex; flex-direction:column; align-items:center; gap:7px; margin:22px 0 4px; padding:16px 12px;
+  border:1.5px dashed var(--line); border-radius:15px; background:var(--card);}
+.endbar[hidden]{display:none;}
+.endbar .grade{padding:11px 22px; font-size:14.5px;}
+.endbar .etxt{font-size:12px; color:var(--muted);}
+
 .foot{border-top:1px solid var(--line); margin-top:26px; padding-top:16px;
   font-size:12.5px; line-height:1.8; color:var(--muted);}
 .foot a{color:var(--accent-2);}
@@ -179,18 +207,26 @@ h1,h2,h3{margin:0; font-weight:700; letter-spacing:-0.02em;}
   <div class="prog"><i id="prog"></i></div>
 </div>
 
-<div class="tabs" id="tabs"><div class="wrap" role="tablist" aria-label="회차 선택"></div></div>
+<div class="tabs" id="tabs">
+  <div class="wrap" id="tabwrap" role="tablist" aria-label="회차 선택"></div>
+  <div class="wrap modes">
+    <button class="mode" id="btn-defer" data-defer aria-pressed="false" title="정답을 가린 채로 몰아서 풀기">답 나중에 보기</button>
+    <span class="mstat" id="mstat" aria-live="polite"></span>
+    <button class="grade" data-grade hidden>채점하기</button>
+  </div>
+</div>
 
 <main class="wrap">
   <section class="hero">
     <div class="kick">📘 생물통계학 · 2학기 기말 기출 5회차</div>
     <h1>기출은 원문 그대로,<br>표는 문항과 <span style="color:var(--accent-2)">한 묶음</span>으로</h1>
     <p class="sub">2019 · 2018 · 2017 · 2016 · 2015 기말 <b>175문항</b>을 회차별로 원문 번호 순서대로 담았어요.
-      보기를 누르면 그 자리에서 채점되고 정답·해설이 열립니다.</p>
+      보기를 누르면 그 자리에서 채점되고 정답·해설이 열립니다. 정답을 가리고 몰아서 풀고 싶으면 위의 <b>답 나중에 보기</b>를 켜세요.</p>
     <div class="hint">
       <span class="hb">이 페이지가 다른 이유</span>
       분산분석표처럼 <b>하나의 자료에 여러 문항이 딸린 묶음</b>은 표를 문항 위에 붙여 두고 번호 순서를 섞지 않았어요.
       그래서 “표를 보고 28번 → 29번 → 30번…” 하고 이어서 풀 수 있습니다. 회차 안에서도 순서는 원문 그대로예요.
+      <br><b>답 나중에 보기</b>를 켜면 정답을 가린 채 몰아서 풀고, 다 풀고 나서 <b>채점하기</b>로 정답·해설을 한 번에 열어 볼 수 있어요.
     </div>
   </section>
 
@@ -218,6 +254,11 @@ var store = (function(){
   catch(e){ return {}; }
 })();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+/* 답 나중에 보기(시험 모드) — 정답을 가린 채 고르기만 하고, 채점은 나중에 */
+var DKEY = 'knou-stat-past-defer';
+var defer = (function(){ try { return localStorage.getItem(DKEY) === '1'; } catch(e){ return false; } })();
+function saveDefer(){ try { localStorage.setItem(DKEY, defer ? '1' : '0'); } catch(e){} }
 
 /* 문항 평탄화 */
 function questionsOf(y){
@@ -252,7 +293,8 @@ function countsOf(y){
 }
 
 function tabsRender(){
-  var box = document.querySelector('#tabs .wrap');
+  var box = document.getElementById('tabwrap');
+  if(!box) return;
   box.innerHTML = DATA.map(function(y){
     var c = countsOf(y);
     return '<button class="tab" role="tab" data-y="' + y.year + '" aria-selected="' + (y.year === cur) + '">' +
@@ -260,7 +302,7 @@ function tabsRender(){
   }).join('');
 }
 function tabsUpdate(){
-  var box = document.querySelector('#tabs .wrap');
+  var box = document.getElementById('tabwrap');
   if(!box) return;
   Array.prototype.forEach.call(box.querySelectorAll('[data-y]'), function(b){
     var y = DATA.filter(function(d){ return d.year === parseInt(b.getAttribute('data-y'), 10); })[0];
@@ -303,6 +345,7 @@ function shortSet(b){
 function qHTML(q){
   var chosen = store[q.key];
   var done = !!chosen;
+  var graded = done && !defer;   /* 채점 결과(색·해설)를 보여 줄 때만 true */
   var h = '<div class="q" id="q-' + q.key + '">' +
     '<div class="qh"><span class="qn">' + q.n + '</span>' +
     '<span class="qtag">' + (q.set ? shortSet(q.set) : '기출') + '</span></div>' +
@@ -311,21 +354,25 @@ function qHTML(q){
   h += '<div class="opts">';
   q.opts.forEach(function(o, i){
     var n = i + 1, cls = 'op';
-    if(done){
+    if(graded){
       if(q.ans.indexOf(n) >= 0) cls += ' ok';
       else if(n === chosen) cls += ' bad';
       else cls += ' dim';
+    } else if(n === chosen){
+      cls += ' picked';   /* 답 나중에 보기: 정답/오답 색 없이 고른 표시만 */
     }
-    h += '<button class="' + cls + '" data-k="' + q.key + '" data-n="' + n + '"' + (done ? ' disabled' : '') + '>' +
+    h += '<button class="' + cls + '" data-k="' + q.key + '" data-n="' + n + '"' + (graded ? ' disabled' : '') + '>' +
       '<span class="mk">' + MKS[i] + '</span><span class="ot">' + rich(o) + '</span></button>';
   });
   h += '</div>';
-  if(done){
+  if(graded){
     var right = q.ans.indexOf(chosen) >= 0;
     var ansTxt = q.ans.map(function(a){ return MKS[a - 1]; }).join(' · ');
     h += '<div class="ex"><div class="exh"><span class="res ' + (right ? 'r' : 'w') + '">' + (right ? '정답' : '오답') + '</span>' +
       '<span>정답 ' + ansTxt + '</span><button class="again" data-again="' + q.key + '">다시 풀기</button></div>' +
       '<div>' + rich(q.ex) + '</div></div>';
+  } else if(done){
+    h += '<div class="pickhint">고른 답 <b>' + MKS[chosen - 1] + '</b> · 다른 보기를 누르면 바꿀 수 있고, 채점은 위의 <b>채점하기</b>로 한 번에 해요.</div>';
   }
   return h + '</div>';
 }
@@ -365,6 +412,9 @@ function panelRender(){
     h += '</div></section>';
   });
 
+  h += '<div class="endbar" id="endbar" hidden><button class="grade" data-grade>채점하기</button>' +
+    '<span class="etxt">고른 답을 한 번에 채점하고 해설을 열어요</span></div>';
+
   document.getElementById('panel').innerHTML = h;
   metaUpdate();
   tabsRender();
@@ -374,19 +424,21 @@ function panelRender(){
 function metaUpdate(){
   var c = countsOf(DATA.filter(function(d){ return d.year === cur; })[0]);
   var pr = document.getElementById('p-right'), pw = document.getElementById('p-wrong');
-  if(pr){ pr.hidden = !c.right; pr.textContent = '정답 ' + c.right; }
-  if(pw){ pw.hidden = !c.wrong; pw.textContent = '오답 ' + c.wrong; }
+  if(pr){ pr.hidden = defer || !c.right; pr.textContent = '정답 ' + c.right; }
+  if(pw){ pw.hidden = defer || !c.wrong; pw.textContent = '오답 ' + c.wrong; }
   var bar = document.getElementById('ybar-i');
   if(bar) bar.style.width = Math.round(c.done / c.total * 100) + '%';
   var ft = document.getElementById('yfoot-t');
-  if(ft) ft.innerHTML = '푼 문항 <b>' + c.done + '</b> / ' + c.total + ' · 정답률 ' + (c.done ? Math.round(c.right / c.done * 100) : 0) + '%';
+  if(ft) ft.innerHTML = '푼 문항 <b>' + c.done + '</b> / ' + c.total +
+    (defer ? ' · 채점 전' : ' · 정답률 ' + (c.done ? Math.round(c.right / c.done * 100) : 0) + '%');
 
   var y = DATA.filter(function(d){ return d.year === cur; })[0];
   questionsOf(y).forEach(function(q){
     var a = document.getElementById('n-' + q.key);
     if(!a) return;
     var ch = store[q.key];
-    a.className = (q.set ? 'in-set ' : '') + (ch ? (q.ans.indexOf(ch) >= 0 ? 'r' : 'w') : '');
+    /* 답 나중에 보기 중에는 번호 칸에도 정답/오답 색을 칠하지 않는다 */
+    a.className = (q.set ? 'in-set ' : '') + (ch ? (defer ? 'a' : (q.ans.indexOf(ch) >= 0 ? 'r' : 'w')) : '');
   });
 
   var all = 0, allDone = 0;
@@ -397,6 +449,25 @@ function metaUpdate(){
   var pg = document.getElementById('prog');
   if(pg) pg.style.width = Math.round(allDone / all * 100) + '%';
   tabsUpdate();
+  modeUpdate();
+}
+
+/* 답 나중에 보기 막대(버튼·개수·채점하기) 상태 */
+function modeUpdate(){
+  var y = DATA.filter(function(d){ return d.year === cur; })[0];
+  var c = countsOf(y);
+  var db = document.getElementById('btn-defer');
+  if(db) db.setAttribute('aria-pressed', String(defer));
+  var st = document.getElementById('mstat');
+  if(st){
+    var txt = defer
+      ? (c.done + '/' + c.total + ' 풀이')
+      : (c.done ? ('정답 ' + c.right + ' · 오답 ' + c.wrong) : '');
+    if(st.textContent !== txt) st.textContent = txt;
+  }
+  var eb = document.getElementById('endbar');
+  if(eb) eb.hidden = !defer;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-grade]'), function(b){ b.hidden = !defer; });
 }
 
 /* 그 문항 카드만 다시 그린다 */
@@ -409,17 +480,79 @@ function renderOne(key){
   el.parentNode.replaceChild(tmp.firstElementChild, el);
 }
 
-function pick(key, n){
-  if(store[key]) return;
-  store[key] = n; save();
-  renderOne(key); metaUpdate();
+/* 카드를 다시 그려도 화면에 보이던 자리를 그대로 잡아 둔다 (모바일 스크롤 튐 방지) */
+function withAnchor(fn){
+  var panel = document.getElementById('panel');
+  var tabs = document.getElementById('tabs');
+  var lim = tabs ? tabs.getBoundingClientRect().bottom : 0;
+
+  /* 지금 화면에 걸쳐 있는 첫 카드를 기준점으로 삼는다 */
+  var anchor = null, prevTop = 0;
+  if(panel){
+    var cards = panel.querySelectorAll('.q');
+    for(var i = 0; i < cards.length; i++){
+      var r = cards[i].getBoundingClientRect();
+      if(r.bottom > lim + 6){ anchor = cards[i].id; prevTop = r.top; break; }
+    }
+  }
+  var sy = window.scrollY;
+
+  /* 누른 버튼이 DOM에서 사라지기 전에 포커스를 빼 둔다 */
+  var ae = document.activeElement;
+  if(ae && ae !== document.body && panel && panel.contains(ae) && ae.blur){ try{ ae.blur(); }catch(e){} }
+
+  fn();
+
+  function hold(){
+    if(anchor){
+      var el = document.getElementById(anchor);
+      if(el){
+        var d = el.getBoundingClientRect().top - prevTop;
+        if(Math.abs(d) > 0.5) window.scrollBy(0, d);
+        return;
+      }
+    }
+    if(Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy);
+  }
+  hold();
+  requestAnimationFrame(hold);   /* 모바일 재배치가 늦게 와도 한 번 더 맞춘다 */
 }
+
+function pick(key, n){
+  var had = store[key];
+  if(!defer && had) return;        /* 채점이 끝난 카드는 다시 고를 수 없음 */
+  if(had === n) return;            /* 같은 보기를 또 누르면 그대로 둔다 */
+  store[key] = n; save();
+  withAnchor(function(){ renderOne(key); metaUpdate(); });
+}
+
 function again(key){
   delete store[key]; save();
-  renderOne(key); metaUpdate();
+  withAnchor(function(){ renderOne(key); metaUpdate(); });
+}
+
+/* 답 나중에 보기 켜고 끄기 */
+function setDefer(v){
+  v = !!v;
+  if(defer === v) return;
+  defer = v; saveDefer();
+  withAnchor(panelRender);
+  modeUpdate();
+}
+
+/* 채점하기 — 가려 둔 정답·해설을 한 번에 연다 */
+function gradeAll(){
+  if(!defer) return;
+  defer = false; saveDefer();
+  withAnchor(panelRender);
+  modeUpdate();
 }
 
 document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-grade]');
+  if(g){ gradeAll(); return; }
+  var d = e.target.closest('[data-defer]');
+  if(d){ setDefer(!defer); return; }
   var t = e.target.closest('[data-n]');
   if(t && t.classList.contains('op')){ pick(t.getAttribute('data-k'), parseInt(t.getAttribute('data-n'), 10)); return; }
   var a = e.target.closest('[data-again]');
@@ -449,9 +582,9 @@ themeBtn.addEventListener('click', function(){
 });
 
 /* 맨 위로 */
-var top = document.getElementById('totop');
-window.addEventListener('scroll', function(){ top.hidden = window.scrollY < 600; }, {passive:true});
-top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'auto'}); });
+var totopBtn = document.getElementById('totop');
+window.addEventListener('scroll', function(){ totopBtn.hidden = window.scrollY < 600; }, {passive:true});
+totopBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'auto'}); });
 
 panelRender();
 
